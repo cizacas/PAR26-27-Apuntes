@@ -23,4 +23,4 @@ nav:
   - 'Introducción': 'index.md'
   - 'Unidad 1: Caracterización de Redes': 'UD1_caracterizacion_de_redes.md'
   - 'Unidad 2: Integración de elementos en una red': 'UD2_Integracion_ de_elementos_en_una_red.md'
- 
+    - 'Unidad 3: Configuración y administración de conmutadores': 'UD3_Configuracion_y _administracion_de_conmutadores.md' 
