@@ -9,19 +9,28 @@
 ## 1. Segmentación de la red y conmutadores: conceptos y conexión
 
 *(CE-a: Se han conectado conmutadores entre sí y con las estaciones de trabajo.)*
-Actualmente, las empresas dedican gran cantidad de recursos a ofrecer una cierta seguridad en su red corporativa y en su accesibilidad hacia o desde Internet. Pero **Pregunta**¿qué se puede hacer para garantizar la seguridad de los entornos de red? **La respuesta** es la `segmentación de redes`.
+Actualmente, las empresas dedican gran cantidad de recursos a ofrecer una cierta seguridad en su red corporativa y en su accesibilidad hacia o desde Internet. 
 
-`La segmentación de redes` es una técnica de seguridad que divide una red en subredes más pequeñas, lo que permite separar las subredes y otorgar controles y servicios de **seguridad** únicos para cada una de ellas. También se consigue **reducir y optimizar** el tráfico generado en la red, además de permitir **controlar** más eficazmente el flujo de tráfico.
+Pero **Pregunta**¿qué se puede hacer para garantizar la seguridad de los entornos de red? 
+
+**La respuesta** es la `segmentación de redes`.
+
+`La segmentación de redes` es una técnica de seguridad que divide una red en subredes más pequeñas, lo que permite separar las subredes y otorgar controles y servicios de **seguridad** únicos para cada una de ellas. 
+
+También se consigue **reducir y optimizar** el tráfico generado en la red, además de permitir **controlar** más eficazmente el flujo de tráfico.
 El conjunto de filtros o controles que se aplica a cada segmento de la red se denomina `políticas de segmentación`.
 
 La segmentación de redes se basa en:
+
 1. Dividir la red en segmentos físicos o virtuales.
 2. Distribuir los recursos disponibles entre los distintos segmentos.
 3. Utilizar para la segmentación dispositivos como switches, puentes o routers.
 
 El proceso de segmentación se realiza utilizando uno de estos dos métodos: la segmentación física y la segmentación lógica.
 
-* **Segmentación física**: requiere aparatos hardware (enrutador, conmutadores, firewalls) para separar una red en secciones discretas. Estos aparatos controlan el tráfico que puede entrar y salir de cada sección mediante políticas de segmentación, que pueden configurarse según criterios específicos (p.ej.: origen del tráfico, destino..). La segmentación física (también llamada segmentación basada en el perímetro) suele ser cara y laboriosa de configurar y mantener. Y funciona bajo el supuesto de que las organizaciones mantengan un perímetro de red físico.
+* **Segmentación física**: requiere aparatos hardware (enrutador, conmutadores, firewalls) para separar una red en secciones discretas. Estos aparatos controlan el tráfico que puede entrar y salir de cada sección mediante políticas de segmentación, que pueden configurarse según criterios específicos (p.ej.: origen del tráfico, destino..). 
+
+La segmentación física (también llamada segmentación basada en el perímetro) suele ser cara y laboriosa de configurar y mantener. Y funciona bajo el supuesto de que las organizaciones mantengan un perímetro de red físico.
   
 * **Segmentación lógica**: con la llegada de la computación en la nube, este perímetro prácticamente ha desaparecido. Los usuarios pueden acceder a los datos y a las aplicaciones a través de Internet, en lugar de las redes internas, o utilizando una infraestructura local se permite conectarse a recursos internos desde dispositivos y software externos.
 
@@ -58,13 +67,18 @@ Unos años después fue sustituido por **10BaseT**, que utilizaba un `concentrad
 
 La topología física será en estrella, pero la topología lógica seguirá siendo en bus, ya que el hub retransmite las tramas por todos sus puertos. Al aumentar el número de equipos las redes Ethernet con hub se congestionaban.
 
-La primera solución fue segmentar con **puentes (bridges)** que filtraban por MAC. **El puente** es un dispositivo de conexión con dos puertos capaz de filtrar tramas (retransmitir o no la trama que llega por un puerto al otro puerto en función de la dirección MAC de destino). Además, antes de retransmitir comprueba si el otro segmento de red está ocupado, en cuyo caso almacena la trama en memoria hasta que esté libre, así reduce las colisiones.
+La primera solución fue segmentar con **puentes (bridges)** que filtraban por MAC. 
+
+**El puente** es un dispositivo de conexión con dos puertos capaz de filtrar tramas (retransmitir o no la trama que llega por un puerto al otro puerto en función de la dirección MAC de destino). Además, antes de retransmitir comprueba si el otro segmento de red está ocupado, en cuyo caso almacena la trama en memoria hasta que esté libre, así reduce las colisiones.
 
 ![puente](img/puente.png)
 
 2 dominios de colisión
 
-En 1990, Kalpana lanzó el primer **switch Ethernet** o conmutador comercial: un puente multipuerto con conmutación por hardware, por lo que son muy rápidos. La topología física es en estrella (switch en el centro), pero la topología lógica es punto a punto, es decir, *los switches solo retransmiten la trama por el puerto donde está el destinatario*.
+En 1990, Kalpana lanzó el primer **switch Ethernet** o conmutador comercial: un puente multipuerto con conmutación por hardware, por lo que son muy rápidos. 
+
+La topología física es en estrella (switch en el centro), pero la topología lógica es punto a punto, es decir, *los switches solo retransmiten la trama por el puerto donde está el destinatario*.
+
 Al igual que los puentes, *aíslan las colisiones*, mantienen el ancho de banda en cada puerto y *no generan tráfico innecesario*, por lo que aumentan el rendimiento de la red.
 
 ![switch](img/switch.png)
@@ -74,7 +88,9 @@ El switch permite dividir la red aislando  dominios de colisión
 
 En 1998 llegó **IEEE 802.1Q (VLAN)**, que permitió segmentar de forma lógica sin cambiar el cableado.
 
-**Actualmente.** La segmentación ya no se limita al perímetro: se aplica **microsegmentación** (políticas por aplicación o por equipo, modelo *Zero Trust*) y VLAN/VXLAN en centros de datos y redes en la nube. Los switches de acceso son *gestionados*, con VLAN por función (usuarios, voz, invitados, servidores, IoT) y velocidades de 1 a 100 Gbps.
+**Actualmente.** La segmentación ya no se limita al perímetro: se aplica **microsegmentación** (políticas por aplicación o por equipo, modelo *Zero Trust*) y VLAN/VXLAN en centros de datos y redes en la nube. 
+
+Los switches de acceso son *gestionados*, con VLAN por función (usuarios, voz, invitados, servidores, IoT) y velocidades de 1 a 100 Gbps.
 
 ```mermaid
 timeline
@@ -88,29 +104,39 @@ timeline
 
 ### 1.1 Funcionamiento de un conmutador (switch)
 
-Un **conmutador** es un dispositivo de **capa 2** (enlace de datos, modelo OSI) que reenvía tramas Ethernet en función de la **dirección MAC de destino**. Cada puerto es un **dominio de colisión** independiente (en full‑duplex no hay colisiones), pero todos los puertos pertenecen al mismo **dominio de broadcast** salvo que se segmente con VLAN.
+Un **conmutador** es un dispositivo de **capa 2** (enlace de datos, modelo OSI) que reenvía tramas Ethernet en función de la **dirección MAC de destino**. 
+
+Cada puerto es un **dominio de colisión** independiente (en full‑duplex no hay colisiones), pero todos los puertos pertenecen al mismo **dominio de broadcast** salvo que se segmente con VLAN.
 
 Operaciones básicas:
 
-1. **Aprender:** anota la MAC de origen de cada trama y el puerto por el que entra.
+* **Aprender:** anota la MAC de origen de cada trama y el puerto por el que entra.
    
-2. **Reenviar / filtrar:** si conoce la MAC de destino, envía la trama solo por ese puerto. El reenvio es la principal función del switch. Consiste en reenviar la trama que le llega por el puerto adecuado, usando su tabla MAC. El filtrado es cuando en lugar reenviar la trama decide descartarla. Situaciones en la que un swith realiza un filtrado:
+*  **Reenviar / filtrar:** si conoce la MAC de destino, envía la trama solo por ese puerto. El reenvio es la principal función del switch. 
+   Consiste en reenviar la trama que le llega por el puerto adecuado, usando su tabla MAC. El filtrado es cuando en lugar reenviar la trama decide descartarla. Situaciones en la que un swith realiza un filtrado:
 
-   1. El switch nunca reenvía una trama por el puerto que llegó.
-   2. Cuando detecta una trama corrupta por colisión.
-   3. Cuando detecta un fallo en la comprobación de errores CRC.
-   4. Cuando la dirección MAC o un puerto específico, que afecta al envío de la trama, es bloqueado mediante **seguridad de puerto.**  (en la práctica PR03_2_MAC_DHCPv4)
+    1. El switch nunca reenvía una trama por el puerto que llegó.
+    2. Cuando detecta una trama corrupta por colisión.
+    3. Cuando detecta un fallo en la comprobación de errores CRC.
+    4. Cuando la dirección MAC o un puerto específico, que afecta al envío de la trama, es bloqueado mediante **seguridad de puerto.**  (en la práctica PR03_2_MAC_DHCPv4)
    
-3. **Inundar (flooding):** si la MAC de destino es desconocida, broadcast o multicast, la envía por todos los puertos excepto por el de entrada. Cuando el equipo de destino reciba la trama, devolverá una respuesta, con lo que el switch ya sabe el puerto asociado a la MAC destino, y creará una fila en su tabla MAC. El switch también realiza la inundación si recibe una trama de difusión. En las tramas de difusión (broadcast) la MAC destino tiene valor: 0xFFFFFFFFFFFF.
+*  **Inundar (flooding):** si la MAC de destino es desconocida, broadcast o multicast, la envía por todos los puertos excepto por el de entrada. 
+   Cuando el equipo de destino reciba la trama, devolverá una respuesta, con lo que el switch ya sabe el puerto asociado a la MAC destino, y creará una fila en su tabla MAC. El switch también realiza la inundación si recibe una trama de difusión. En las tramas de difusión (broadcast) la MAC destino tiene valor: 0xFFFFFFFFFFFF.
 
-4. **Evitar bucles con otros switches:** mediante STP. A veces es aconsejable `la conexión entre switches con cierta redundancia`, para evitar que alguno se congestione, o que un fallo de funcionamiento o suministro desconecte una parte de la red. Esta redundancia crea bucles que pueden suponer un problema, ya que las tramas de difusión pueden estar circulando indefinidamente por la red, provocando lo que se llama `tormenta de broadcast`.
+*  **Evitar bucles con otros switches:** mediante STP. A veces es aconsejable `la conexión entre switches con cierta redundancia`, para evitar que alguno se congestione, o que un fallo de funcionamiento o suministro desconecte una parte de la red. 
+
+Esta redundancia crea bucles que pueden suponer un problema, ya que las tramas de difusión pueden estar circulando indefinidamente por la red, provocando lo que se llama `tormenta de broadcast`.
 Para evitar los bucles algunos switches incorporan el **protocolo STP (Spanning Tree Protocol)**, que elimina los bucles bloqueando determinadas interfaces de los switches que causan los bucles. El funcionamiento del protocolo es automático y transparente a los usuarios. El bloqueo de puertos es dinámico y puede cambiar si se producen variaciones en la red. Esto es posible porque los switches se comunican entre sí mediante tramas especiales.
+
 Un inconveniente de este protocolo es que resulta lento, por lo que han aparecido variantes del mismo como **RSTP (Rapid Spanning Tree Protocol).**
 
-5. **Aprendizaje de direcciones MAC:** el switch dispone de una tabla dinámica en memoria RAM, que asocia cada puerto con la dirección MAC del equipo conectado. En un principio la tabla está vacía. Cuando llega una trama al switch examina la dirección MAC de origen, si la dirección no está en la tabla MAC, este crea una nueva fila con la dirección MAC origen y el puerto por el que llegó la trama.
+* **Aprendizaje de direcciones MAC:** el switch dispone de una tabla dinámica en memoria RAM, que asocia cada puerto con la dirección MAC del equipo conectado. 
+  En un principio la tabla está vacía. Cuando llega una trama al switch examina la dirección MAC de origen, si la dirección no está en la tabla MAC, este crea una nueva fila con la dirección MAC origen y el puerto por el que llegó la trama.
 
-6. **Actualización de direcciones MAC:** las `entradas dinámicas` de la tabla MAC tienen un tiempo de vida predeterminado. Cuando ese tiempo expira, la entrada desaparece de la tabla. Sin embargo, cada vez que una trama llega al switch a través del mismo puerto, el contador se reinicia evitando que la entrada se borre.
+* **Actualización de direcciones MAC:** las `entradas dinámicas` de la tabla MAC tienen un tiempo de vida predeterminado. Cuando ese tiempo expira, la entrada desaparece de la tabla. Sin embargo, cada vez que una trama llega al switch a través del mismo puerto, el contador se reinicia evitando que la entrada se borre.
+
 En Packet Tracer el tiempo de vida de cada entrada dinámica es de 5 minutos.
+
 Para evitar que las entradas desaparezcan, el administrador puede incluir `entradas estáticas` en la tabla MAC. Estas entradas no tienen tiempo de vida y permanecen en la tabla MAC mientras no se desconecte el puerto o el switch.
 
 **Métodos de conmutación de tramas (técnicas de reenvío)**
@@ -145,7 +171,7 @@ graph TD
     SW2 --- D[PC D]
 ```
 
-En el esquema: **2 dominios de broadcast** (uno por interfaz del router) y **6 dominios de colisión** (uno por cada enlace punto a punto: 2 enlaces router‑switch y 4 enlaces switch‑PC). Los hubs aumentan la colisión; los switches la eliminan en full‑duplex, pero **no** limitan el broadcast: eso lo hacen los routers y las VLAN.
+En el esquema: **2 dominios de broadcast** (uno por interfaz del router) y **6 dominios de colisión** (uno por cada enlace punto a punto: 2 enlaces router‑switch y 4 enlaces switch‑PC). `Los hubs` aumentan la colisión; `los switches` la eliminan en full‑duplex, pero **no** limitan el broadcast: eso lo hacen los routers y las VLAN.
 
 Consecuencias de un dominio de broadcast grande: más tráfico ARP/DHCP, uso de CPU de los equipos, menor seguridad y mayor impacto de una tormenta de broadcast.
 
