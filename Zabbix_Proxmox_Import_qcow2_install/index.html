@@ -268,6 +268,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD3_Configuracion_y%20_administracion_de_conmutadores/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidad 3: Configuración y administración de conmutadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -321,6 +348,17 @@
     <span class="md-ellipsis">
       
         A. Descargar y subir la imagen (.qcow2)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#en-andromeda-desplegar-el-icono-de-la-izquierda-aparece-en-la-parte-inferior-localandromeda-al-pinchar-aparecen-las-opciones-en-la-parte-izquierda-en-este-caso-import-y-subir-la-qcow2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        En andromeda desplegar el icono de la izquierda, aparece en la parte inferior local(andromeda), al pinchar aparecen las opciones en la parte izquierda, en este caso Import y subir la .qcow2``
       
     </span>
   </a>
@@ -437,45 +475,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#k-resumen-conexiones-inalambricas-wifi-explicacion-y-recomendaciones" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        K. Resumen: conexiones inalámbricas (Wi‑Fi) — explicación y recomendaciones
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#l-ejemplo-montar-un-radius-de-prueba-freeradius-en-una-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        L. Ejemplo: montar un RADIUS de prueba (FreeRADIUS) en una VM
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="L. Ejemplo: montar un RADIUS de prueba (FreeRADIUS) en una VM">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#comandos-de-ejemplo-linux-crearconsultar-conexiones-y-pruebas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Comandos de ejemplo (Linux) — crear/consultar conexiones y pruebas
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -496,7 +495,6 @@
 <h1 id="guia-importar-imagen-qcow2-de-zabbix-en-proxmox-y-crear-plantilla">Guía: Importar imagen .qcow2 de Zabbix en Proxmox y crear plantilla<a class="headerlink" href="#guia-importar-imagen-qcow2-de-zabbix-en-proxmox-y-crear-plantilla" title="Permanent link">&para;</a></h1>
 <p>Esta guía describe, paso a paso, cómo importar una imagen KVM/QEMU (.qcow2) de Zabbix en Proxmox, dejarla lista y convertirla en plantilla para clonar instancias para prácticas de laboratorio.</p>
 <p>Sustituir los valores en MAYÚSCULAS por los de tu entorno (VMID, NOMBRE_DE_ALMACENAMIENTO, RUTA_LOCAL, BRIDGE, NOMBRES, etc.).</p>
-<hr />
 <h2 id="resumen-del-flujo">Resumen del flujo<a class="headerlink" href="#resumen-del-flujo" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Descargar la imagen .qcow2 desde la web de Zabbix.</li>
@@ -507,7 +505,6 @@
 <li>Arrancar la VM y realizar comprobaciones/ajustes en el guest.</li>
 <li>Apagar la VM, convertirla en plantilla y clonar las instancias necesarias.</li>
 </ol>
-<hr />
 <h2 id="requisitos-previos">Requisitos previos<a class="headerlink" href="#requisitos-previos" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Acceso SSH al host Proxmox o a la interfaz web de Proxmox.</li>
@@ -516,7 +513,6 @@
 <li>VMID libre para crear la VM (ej. <code>9000</code>).</li>
 <li>Bridge de red en Proxmox (ej. <code>vmbr0</code>).</li>
 </ul>
-<hr />
 <h2 id="a-descargar-y-subir-la-imagen-qcow2">A. Descargar y subir la imagen (.qcow2)<a class="headerlink" href="#a-descargar-y-subir-la-imagen-qcow2" title="Permanent link">&para;</a></h2>
 <p>Opción 1 — desde tu estación (ejemplo con scp):</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Descargar desde la web de Zabbix a tu equipo local (navegador o wget/curl)</span>
@@ -524,9 +520,9 @@
 scp<span class="w"> </span>zabbix-7.4.qcow2<span class="w"> </span>root@PROXMOX_HOST:/root/
 </code></pre></div>
 <p>Opción 2 — usar la interfaz web de Proxmox (Datacenter → Storage → Upload) para subir el .qcow2 directamente al almacenamiento.</p>
-<hr />
+<h2 id="en-andromeda-desplegar-el-icono-de-la-izquierda-aparece-en-la-parte-inferior-localandromeda-al-pinchar-aparecen-las-opciones-en-la-parte-izquierda-en-este-caso-import-y-subir-la-qcow2">En andromeda desplegar el icono de la izquierda, aparece en la parte inferior local(andromeda), al pinchar aparecen las opciones en la parte izquierda, en este caso <code>Import</code> y subir la .qcow2``<a class="headerlink" href="#en-andromeda-desplegar-el-icono-de-la-izquierda-aparece-en-la-parte-inferior-localandromeda-al-pinchar-aparecen-las-opciones-en-la-parte-izquierda-en-este-caso-import-y-subir-la-qcow2" title="Permanent link">&para;</a></h2>
 <h2 id="b-crear-vm-placeholder-en-proxmox">B. Crear VM "placeholder" en Proxmox<a class="headerlink" href="#b-crear-vm-placeholder-en-proxmox" title="Permanent link">&para;</a></h2>
-<p>Elegir un VMID libre, por ejemplo <code>9000</code>.</p>
+<p>Opción 1. Elegir un VMID libre, por ejemplo <code>9000</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Crear VM sin disco grande (solo metadata)</span>
 qm<span class="w"> </span>create<span class="w"> </span><span class="m">9000</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--name<span class="w"> </span>zabbix-base<span class="w"> </span><span class="se">\</span>
@@ -536,7 +532,11 @@ qm<span class="w"> </span>create<span class="w"> </span><span class="m">9000</sp
 <span class="w">  </span>--ostype<span class="w"> </span>l26
 </code></pre></div>
 <p>Ajusta memoria/CPU según lo necesario.</p>
-<hr />
+<p>Opción 2. Crear la VM desde las opciones de proxmox, Create VM
+   No poner sistema operativo, ni disco, en os type  linux 7.x - 2.6 kernel
+   Desde la opcion hardware de la máquina virtual, seleccionar la opcion add-agregar y la opcion import hard Disk, poner import storage:<code>local</code>, select image:<code>.qcow2</code> y el target storage: <code>local-lvm</code>,  en el orden de arranque mirar que el disco cargado sea el primero,  y también cambiar que  iniciar arranque <code>start boot</code> a yes
+   Arrancar la máquina  y desde consola  login: root password zabbix ,  comprobamos la ip  - ip addr show  y pongo esa ip en el navegador http://  y desde web el login Admin y zabbix
+Si utilizamos esta opcion no tenemos que realizar el paso C y D y pasamos al E</p>
 <h2 id="c-importar-el-qcow2-al-almacenamiento-con-qm-importdisk">C. Importar el .qcow2 al almacenamiento con <code>qm importdisk</code><a class="headerlink" href="#c-importar-el-qcow2-al-almacenamiento-con-qm-importdisk" title="Permanent link">&para;</a></h2>
 <p>Ejecutar en el host Proxmox:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># IMPORTAR disco. Reemplaza /root/zabbix-7.4.qcow2 y STORAGE por los tuyos (ej: local-lvm)</span>
@@ -544,7 +544,6 @@ qm<span class="w"> </span>importdisk<span class="w"> </span><span class="m">9000
 </code></pre></div>
 <p>Notas:
 - <code>qm importdisk</code> convertirá y colocará el disco en el almacenamiento elegido y lo registrará como un disco asociado a la VMID, pero no lo adjuntará automáticamente.</p>
-<hr />
 <h2 id="d-adjuntar-el-disco-importado-como-disco-de-la-vm">D. Adjuntar el disco importado como disco de la VM<a class="headerlink" href="#d-adjuntar-el-disco-importado-como-disco-de-la-vm" title="Permanent link">&para;</a></h2>
 <p>Tras importar, el fichero de disco suele quedar con nombre tipo <code>vm-9000-disk-0</code> en el almacenamiento. Adjuntar como SCSI (virtio-scsi-pci) o virtio:</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Usando virtio-scsi-pci + scsi0</span>
@@ -556,7 +555,6 @@ qm<span class="w"> </span><span class="nb">set</span><span class="w"> </span><sp
 qm<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="m">9000</span><span class="w"> </span>--boot<span class="w"> </span><span class="nv">order</span><span class="o">=</span>scsi0
 </code></pre></div>
 <p>Sustituye <code>STORAGE</code> por <code>local</code>, <code>local-lvm</code>, <code>zfs-datastore</code>, etc., según tu configuración.</p>
-<hr />
 <h2 id="e-arrancar-la-vm-y-comprobar">E. Arrancar la VM y comprobar<a class="headerlink" href="#e-arrancar-la-vm-y-comprobar" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>qm<span class="w"> </span>start<span class="w"> </span><span class="m">9000</span>
 <span class="c1"># Conectar por consola desde la interfaz web o</span>
@@ -569,13 +567,42 @@ qm<span class="w"> </span>terminal<span class="w"> </span><span class="m">9000</
 - Cambiar contraseñas por defecto.
 - Asignar hostname adecuado.
 - Ajustar IP estática o DHCP según el laboratorio.</p>
-<hr />
 <h2 id="f-preparar-la-vm-para-clonacion-limpieza-y-agentes">F. Preparar la VM para clonación (limpieza y agentes)<a class="headerlink" href="#f-preparar-la-vm-para-clonacion-limpieza-y-agentes" title="Permanent link">&para;</a></h2>
+<p>Para cambiar las configuraciones del teclado temporalmente <code>loadkeys es</code>
+de forma permante 
+En Rocky Linux (familia RHEL) se usa localectl, que cambia el teclado de forma permanente y lo aplica al momento.
+<code>localectl set-keymap es</code>
+Comprobarlo con
+<code>localectl status</code></p>
 <p>Antes de convertir en plantilla, limpiar identificadores y preparar guest:</p>
 <p>Dentro del guest (Linux):</p>
+<p>Al ser Rocky las sentencias cambian a </p>
+<p><div class="highlight"><pre><span></span><code><span class="c1"># Instalar qemu-guest-agent para mejor integración con Proxmox</span>
+dnf<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>qemu-guest-agent
+systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>qemu-guest-agent
+<span class="c1"># (Opcional) Eliminar host keys SSH para que no se repitan en clones</span>
+sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/etc/ssh/ssh_host_*
+<span class="c1"># para regenerarlas </span>
+ssh-keygen<span class="w"> </span>-A
+<span class="c1">#  comprobar el servicio correcto</span>
+ls<span class="w"> </span>/dev/virtio-ports/
+systemctl<span class="w"> </span>start<span class="w"> </span>qemu-guest-agent
+systemctl<span class="w"> </span>status<span class="w"> </span>qemu-guest-agent
+
+<span class="c1"># Limpiar logs y history</span>
+sudo<span class="w"> </span>truncate<span class="w"> </span>-s<span class="w"> </span><span class="m">0</span><span class="w"> </span>/var/log/*.log<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+<span class="nb">history</span><span class="w"> </span>-c<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">true</span>
+</code></pre></div>
+Me falla el agente está instalado, pero la VM no tiene el dispositivo virtio-serial que necesita (/dev/virtio-ports/org.qemu.guest_agent.0). Eso se activa desde Proxmox, no desde dentro de la VM.
+En la interfaz web: VM → Options → QEMU Guest Agent → Edit → marca Use QEMU Guest Agent.</p>
+<p>desde el shell del host Proxmox (sustituye VMID por el de tu VM):
+<div class="highlight"><pre><span></span><code>qm<span class="w"> </span><span class="nb">set</span><span class="w"> </span>VMID<span class="w"> </span>--agent<span class="w"> </span><span class="nv">enabled</span><span class="o">=</span><span class="m">1</span>
+</code></pre></div></p>
+<p>Lo que figura a continuación no se realiza por ser Rocky es lo realizado en el paso anterior</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Instalar qemu-guest-agent para mejor integración con Proxmox</span>
 sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>qemu-guest-agent
 sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>qemu-guest-agent
+
 
 <span class="c1"># (Opcional) Eliminar host keys SSH para que no se repitan en clones</span>
 sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/etc/ssh/ssh_host_*
@@ -588,7 +615,6 @@ sudo<span class="w"> </span>truncate<span class="w"> </span>-s<span class="w"> <
 
 <span class="c1"># (Opcional) usar cloud-init o virt-sysprep para preparar la imagen (si procede)</span>
 </code></pre></div>
-<hr />
 <h2 id="g-apagar-y-convertir-vm-en-plantilla">G. Apagar y convertir VM en plantilla<a class="headerlink" href="#g-apagar-y-convertir-vm-en-plantilla" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>qm<span class="w"> </span>shutdown<span class="w"> </span><span class="m">9000</span>
 <span class="c1"># Esperar a que se apague, o forzar</span>
@@ -597,16 +623,50 @@ sudo<span class="w"> </span>truncate<span class="w"> </span>-s<span class="w"> <
 <span class="c1"># Convertir a plantilla</span>
 qm<span class="w"> </span>template<span class="w"> </span><span class="m">9000</span>
 </code></pre></div>
-<hr />
 <h2 id="h-clonar-plantilla">H. Clonar plantilla<a class="headerlink" href="#h-clonar-plantilla" title="Permanent link">&para;</a></h2>
-<p>Clonar la plantilla a nuevas VMIDs para los alumnos:</p>
+<p>Tengo realizada una plantilla para clonar en  <code>/root/scripts</code> denominada <code>clonar_vms.sh</code> modicarla para este caso.</p>
+<p><div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+
+<span class="c1"># id de la plantilla</span>
+<span class="nv">TEMPLATE_ID</span><span class="o">=</span><span class="m">130</span>
+<span class="nv">START_ID</span><span class="o">=</span><span class="m">201</span>
+<span class="nv">TOTAL_ALUMNOS</span><span class="o">=</span><span class="m">30</span>
+
+<span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>seq<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="nv">$TOTAL_ALUMNOS</span><span class="k">)</span><span class="p">;</span><span class="k">do</span>
+<span class="w">        </span><span class="nv">VM_ID</span><span class="o">=</span><span class="k">$((</span><span class="nv">START_ID</span><span class="w"> </span><span class="o">+</span><span class="nv">i</span><span class="w"> </span><span class="o">-</span><span class="m">1</span><span class="k">))</span>
+<span class="w">        </span><span class="nv">VM_NAME</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span><span class="w"> </span><span class="s2">"zabbix-alumno-%02d"</span><span class="w"> </span><span class="nv">$i</span><span class="k">)</span>
+<span class="w">        </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"clonando </span><span class="nv">$VM_NAME</span><span class="s2"> con ID </span><span class="nv">$VM_ID</span><span class="s2">..."</span>
+<span class="w">        </span><span class="c1"># clon enlazado (--full 0) o clon completo (--full 1)</span>
+<span class="w">        </span>qm<span class="w"> </span>clone<span class="w"> </span><span class="nv">$TEMPLATE_ID</span><span class="w"> </span><span class="nv">$VM_ID</span><span class="w"> </span>--name<span class="w"> </span><span class="nv">$VM_NAME</span><span class="w"> </span>--full<span class="w"> </span><span class="m">0</span>
+<span class="w">        </span><span class="c1"># Iniciar la maquina</span>
+<span class="w">        </span>qm<span class="w"> </span>start<span class="w"> </span><span class="nv">$VM_ID</span>
+<span class="k">done</span><span class="w"> </span>
+</code></pre></div>
+El script ya tiene los permisos de ejecución</p>
+<p><div class="highlight"><pre><span></span><code>chmod<span class="w"> </span>+x<span class="w">  </span>clonar_vms.sh
+</code></pre></div>
+Ejecutar la plantilla creada</p>
+<p><div class="highlight"><pre><span></span><code>./<span class="w"> </span>clonar_vms.sh
+</code></pre></div>
+Otro scripts para que me muestre las ip que ha creado para cada máquina <code>sacar_ip_mquinas.sh</code></p>
+<p><div class="highlight"><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="k">for</span><span class="w"> </span>vmid<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="k">$(</span>qm<span class="w"> </span>list<span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'NR&gt;1 {print $1}'</span><span class="k">)</span><span class="p">;</span><span class="k">do</span>
+<span class="w">        </span><span class="nv">name</span><span class="o">=</span><span class="k">$(</span>qm<span class="w"> </span>config<span class="w"> </span><span class="nv">$vmid</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>awk<span class="w"> </span><span class="s1">'/^name:/{print $2}'</span><span class="k">)</span>
+<span class="w">        </span><span class="nv">ip</span><span class="o">=</span><span class="k">$(</span>qm<span class="w"> </span>agent<span class="w"> </span><span class="nv">$vmid</span><span class="w"> </span>network-get-interfaces<span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>/dev/null<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-oP<span class="w"> </span><span class="s1">'"ip-address"\s*:\s*"\K[0-9.]+'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="err">'</span>&gt;
+<span class="w">        </span><span class="nb">printf</span><span class="w"> </span><span class="s2">"%-8s %-18s %-16s\n"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vmid</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$name</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">ip</span><span class="k">:-</span><span class="nv">Sin</span><span class="p"> IP</span><span class="si">}</span><span class="s2">"</span>
+<span class="k">done</span>
+</code></pre></div>
+y lo lanzo para que me cree un fichero ips's. txt</p>
+<div class="highlight"><pre><span></span><code>./sacar_ip_maquinas.sh<span class="w"> </span>&gt;ips.txt
+</code></pre></div>
+<p>Clonar la plantilla a nuevas VMIDs para los alumnos:
 <div class="highlight"><pre><span></span><code><span class="c1"># Clonado completo (usa más espacio pero independiente)</span>
 qm<span class="w"> </span>clone<span class="w"> </span><span class="m">9000</span><span class="w"> </span><span class="m">9010</span><span class="w"> </span>--name<span class="w"> </span>zabbix-alumno-01<span class="w"> </span>--full<span class="w"> </span><span class="nb">true</span>
 qm<span class="w"> </span>clone<span class="w"> </span><span class="m">9000</span><span class="w"> </span><span class="m">9011</span><span class="w"> </span>--name<span class="w"> </span>zabbix-alumno-02<span class="w"> </span>--full<span class="w"> </span><span class="nb">true</span>
 
 <span class="c1"># Si tu almacenamiento y Proxmox lo permiten, puedes usar clones vinculados (linked clones):</span>
 <span class="c1"># qm clone 9000 9010 --name zabbix-alumno-01 --full false</span>
-</code></pre></div>
+</code></pre></div></p>
 <p>Tras clonar:
 - Arrancar cada VM clonada y revisar hostname, red y credenciales.
 - Regenerar claves SSH si no se limpiaron anteriormente.</p>
@@ -647,201 +707,6 @@ qm<span class="w"> </span>shutdown<span class="w"> </span><span class="m">9000</
 qm<span class="w"> </span>template<span class="w"> </span><span class="m">9000</span>
 qm<span class="w"> </span>clone<span class="w"> </span><span class="m">9000</span><span class="w"> </span><span class="m">9010</span><span class="w"> </span>--name<span class="w"> </span>zabbix-alumno-01<span class="w"> </span>--full<span class="w"> </span><span class="nb">true</span>
 </code></pre></div>
-<hr />
-<h2 id="k-resumen-conexiones-inalambricas-wifi-explicacion-y-recomendaciones">K. Resumen: conexiones inalámbricas (Wi‑Fi) — explicación y recomendaciones<a class="headerlink" href="#k-resumen-conexiones-inalambricas-wifi-explicacion-y-recomendaciones" title="Permanent link">&para;</a></h2>
-<p>Esta sección resume los conceptos y parámetros prácticos que conviene conocer al configurar y evaluar adaptadores inalámbricos en prácticas de laboratorio.</p>
-<ol>
-<li>Conceptos básicos</li>
-<li>SSID: nombre visible de la red Wi‑Fi. Seleccionar el SSID correcto para conectarse. </li>
-<li>Autenticación y seguridad: tipos habituales:</li>
-<li>WEP (obsoleto) — no usar en entornos reales.</li>
-<li>WPA2‑PSK (AES) — todavía muy extendido.</li>
-<li>WPA3 — más seguro, preferible si el hardware lo soporta.</li>
-<li>802.1X (WPA2/WPA3 Enterprise) — autenticación por usuario/contraseña o certificados (RADIUS).</li>
-<li>
-<p>Canal y banda: 2.4 GHz (mayor cobertura, más congestión) vs 5 GHz / 6 GHz (menos congestión, mayor capacidad, menor cobertura).</p>
-</li>
-<li>
-<p>Parámetros del adaptador (qué comprobar)</p>
-</li>
-<li>SSID y clave/credenciales: imprescindibles para conectar. En redes empresariales puede requerirse certificado o usuario.</li>
-<li>Modo (b/g/n/ac/ax): compatibilidad entre adaptador y punto de acceso. Preferir modos más modernos si la infraestructura los soporta.</li>
-<li>Potencia/antena: algunos adaptadores permiten ajustar la potencia o uso de antenas externas; en prácticas, comprobar recepciones y RSSI.</li>
-<li>Banda y canal: comprobar interferencias y elegir canales menos congestionados (herramientas: <code>iwlist</code>, <code>nmcli</code>, aplicaciones de análisis de Wi‑Fi).</li>
-<li>
-<p>Seguridad: verificar el tipo de cifrado; evitar WEP y TKIP cuando sea posible.</p>
-</li>
-<li>
-<p>Configuración IP</p>
-</li>
-<li>Normalmente la IP se obtiene por DHCP. Para prácticas de laboratorio o servidores puede ser necesario usar IP estática.</li>
-<li>
-<p>DNS y puerta de enlace: necesarios para acceso a Internet y resolución de nombres.</p>
-</li>
-<li>
-<p>Autenticación avanzada y certificados</p>
-</li>
-<li>802.1X: para redes de empresa/centros educativos; requiere servidor RADIUS y certificados o credenciales de usuario.</li>
-<li>
-<p>EAP-TLS: autenticación por certificados (más segura que EAP‑PEAP/MSCHAPv2).</p>
-</li>
-<li>
-<p>Pruebas prácticas y comprobaciones</p>
-</li>
-<li>Ping y traceroute para verificar conectividad.</li>
-<li><code>iwconfig</code>, <code>iw dev</code>, <code>iwlist scan</code>, <code>nmcli</code> (Linux) para comprobar estado, modo y SSID.</li>
-<li>Medir RSSI/Signal-to-Noise (SNR) para evaluar calidad de enlace.</li>
-<li>
-<p>Probar roaming (si hay varios APs) y band steering si procede.</p>
-</li>
-<li>
-<p>Buenas prácticas para el laboratorio</p>
-</li>
-<li>Documentar SSID, tipo de seguridad y credenciales en el material de prácticas.</li>
-<li>Usar redes separadas (VLANs o SSIDs) para alumnos y administración.</li>
-<li>Preparar un AP de pruebas con WPA2/WPA3-PSK y, si se enseña 802.1X, un RADIUS en una VM separada.</li>
-<li>Registrar qué adaptadores del alumnado soportan 802.11ac/ax para ajustar expectativas.</li>
-</ol>
-<hr />
-<h2 id="l-ejemplo-montar-un-radius-de-prueba-freeradius-en-una-vm">L. Ejemplo: montar un RADIUS de prueba (FreeRADIUS) en una VM<a class="headerlink" href="#l-ejemplo-montar-un-radius-de-prueba-freeradius-en-una-vm" title="Permanent link">&para;</a></h2>
-<p>Este ejemplo muestra pasos mínimos para desplegar un servidor RADIUS de pruebas usando FreeRADIUS en una VM (Ubuntu Server). Está pensado para prácticas del laboratorio y no como una configuración de producción.</p>
-<p>Resumen rápido:
-- Crear una VM (Ubuntu Server) en Proxmox.
-- Instalar FreeRADIUS y utilidades.
-- Configurar un cliente RADIUS (por ejemplo un AP) con una shared secret y añadirlo en <code>clients.conf</code>.
-- Añadir un usuario de prueba en <code>mods-config/files/authorize</code> o en <code>users</code>.
-- Probar con <code>radtest</code> o <code>radclient</code> desde la VM o desde otra máquina.</p>
-<p>Pasos detallados (Ubuntu 22.04 / 24.04 o similar)</p>
-<p>1) Crear la VM y acceder por consola/SSH
-- Crear VM en Proxmox (p. ej. 2 vCPU, 2–4 GB RAM, 20 GB disco) e instalar Ubuntu Server.
-- Asegúrate de que la VM tiene conectividad y acceso SSH.</p>
-<p>2) Instalar FreeRADIUS</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Actualizar paquetes</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w"> </span>-y
-
-<span class="c1"># Instalar freeradius y utilidades</span>
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>freeradius<span class="w"> </span>freeradius-utils
-
-<span class="c1"># Comprobar versión y estado</span>
-freeradius<span class="w"> </span>-v
-sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>freeradius
-</code></pre></div>
-<p>3) Configurar un cliente RADIUS (punto de acceso)
-- Editar <code>/etc/freeradius/3.0/clients.conf</code> o la ruta equivalente según la versión.</p>
-<p>Añadir al final (ejemplo):</p>
-<div class="highlight"><pre><span></span><code>client laboratorio-ap {
-    ipaddr = 192.168.1.250
-    secret = prueba_shared_secret
-    require_message_authenticator = no
-}
-</code></pre></div>
-<ul>
-<li><code>ipaddr</code> puede ser la IP del AP o <code>0.0.0.0/0</code> para pruebas (no recomendado en producción).</li>
-<li><code>secret</code> debe coincidir con la configuración en el AP.</li>
-</ul>
-<p>4) Añadir un usuario de prueba
-- Para pruebas sencillas, editar el fichero <code>mods-config/files/authorize</code> o el fichero <code>users</code> según la estructura de tu instalación.</p>
-<p>Ejemplo en <code>/etc/freeradius/3.0/mods-config/files/authorize</code> (sintaxis simple):</p>
-<div class="highlight"><pre><span></span><code># usuario : contraseña
-alumno1 Cleartext-Password := "alumno1pass"
-</code></pre></div>
-<p>O editar <code>/etc/freeradius/3.0/users</code> y añadir:</p>
-<div class="highlight"><pre><span></span><code>alumno1    Cleartext-Password := "alumno1pass"
-</code></pre></div>
-<p>5) Reiniciar FreeRADIUS</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>freeradius
-sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>freeradius
-</code></pre></div>
-<p>6) Probar la autenticación con radtest (desde la misma VM o desde otra máquina)</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Sintaxis: radtest USER PASSWORD RADIUS_SERVER PORT SECRET</span>
-radtest<span class="w"> </span>alumno1<span class="w"> </span>alumno1pass<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="m">0</span><span class="w"> </span>prueba_shared_secret
-</code></pre></div>
-<ul>
-<li><code>127.0.0.1 0</code> usa el puerto por defecto y localhost; si pruebas desde otra máquina, usa la IP del servidor RADIUS y reemplaza el puerto si procede.</li>
-<li>Salida esperada: Access-Accept (éxito) o Access-Reject (fallo). Si hay errores, revisar /var/log/freeradius/radius.log o journalctl.</li>
-</ul>
-<p>7) Probar desde un AP o desde wpa_supplicant (cliente Wi‑Fi)
-- Configurar en el AP el servidor RADIUS (IP y shared secret) y el método 802.1X.
-- Para pruebas con <code>wpa_supplicant</code> en un cliente Linux (PEAP/MSCHAPv2):</p>
-<p>Archivo <code>/etc/wpa_supplicant/wpa_supplicant.conf</code> mínimo:</p>
-<div class="highlight"><pre><span></span><code>network={
-  ssid="SSID_de_prueba"
-  key_mgmt=WPA-EAP
-  eap=PEAP
-  identity="alumno1"
-  password="alumno1pass"
-  phase2="auth=MSCHAPV2"
-}
-</code></pre></div>
-<p>Arrancar:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>wpa_supplicant<span class="w"> </span>-i<span class="w"> </span>wlan0<span class="w"> </span>-c<span class="w"> </span>/etc/wpa_supplicant/wpa_supplicant.conf<span class="w"> </span>-D<span class="w"> </span>nl80211
-sudo<span class="w"> </span>dhclient<span class="w"> </span>wlan0
-</code></pre></div>
-<p>8) Logs y depuración
-- Ver logs en <code>/var/log/freeradius/radius.log</code> o usar <code>journalctl -u freeradius -f</code>.
-- Aumentar el nivel de depuración ejecutando FreeRADIUS en primer plano:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>freeradius
-sudo<span class="w"> </span>freeradius<span class="w"> </span>-X
-</code></pre></div>
-<p>Esto muestra el flujo de EAP/RADIUS en la consola y ayuda a depurar problemas.</p>
-<p>9) Consideraciones adicionales para prácticas
-- Para un laboratorio, crear varios usuarios y, si se desea, atributos que asignen VLANs diferentes según el usuario.
-- No usar secretos o contraseñas débiles en entornos productivos.
-- Si se enseña EAP‑TLS, preparar una CA simple (openssl) y emitir certificados para el servidor y clientes.
-- Para alta disponibilidad o replicación real, usar FreeRADIUS con backend LDAP/AD o con réplicas de base de datos.</p>
-<p>10) Recursos y lectura
-- FreeRADIUS documentation: https://wiki.freeradius.org/
-- Guía rápida de 802.1X y RADIUS: https://wiki.freeradius.org/guide</p>
-<hr />
-<h3 id="comandos-de-ejemplo-linux-crearconsultar-conexiones-y-pruebas">Comandos de ejemplo (Linux) — crear/consultar conexiones y pruebas<a class="headerlink" href="#comandos-de-ejemplo-linux-crearconsultar-conexiones-y-pruebas" title="Permanent link">&para;</a></h3>
-<p>1) Ver interfaces y capacidades:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Mostrar interfaces inalámbricas y capacidades</span>
-iw<span class="w"> </span>dev
-<span class="c1"># Mostrar drivers y capacidades (listado)</span>
-iw<span class="w"> </span>list
-</code></pre></div>
-<p>2) Escanear redes disponibles:</p>
-<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>iw<span class="w"> </span>dev<span class="w"> </span>wlan0<span class="w"> </span>scan<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
-<span class="c1"># o con NetworkManager</span>
-nmcli<span class="w"> </span>device<span class="w"> </span>wifi<span class="w"> </span>list
-</code></pre></div>
-<p>3) Conectarse a una red WPA‑PSK (ejemplo usando nmcli):</p>
-<div class="highlight"><pre><span></span><code>nmcli<span class="w"> </span>device<span class="w"> </span>wifi<span class="w"> </span>connect<span class="w"> </span><span class="s2">"SSID_de_prueba"</span><span class="w"> </span>password<span class="w"> </span><span class="s2">"clave_de_prueba"</span>
-</code></pre></div>
-<p>4) Conectarse a una red 802.1X (PEAP/MSCHAPv2) con wpa_supplicant (archivo mínimo):</p>
-<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>&gt;<span class="w"> </span>/etc/wpa_supplicant/wpa_supplicant.conf<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
-<span class="s">network={</span>
-<span class="s">  ssid="SSID_de_prueba"</span>
-<span class="s">  key_mgmt=WPA-EAP</span>
-<span class="s">  eap=PEAP</span>
-<span class="s">  identity="alumno1"</span>
-<span class="s">  password="alumno1pass"</span>
-<span class="s">  phase2="auth=MSCHAPV2"</span>
-<span class="s">}</span>
-<span class="s">EOF</span>
-sudo<span class="w"> </span>wpa_supplicant<span class="w"> </span>-i<span class="w"> </span>wlan0<span class="w"> </span>-c<span class="w"> </span>/etc/wpa_supplicant/wpa_supplicant.conf<span class="w"> </span>-D<span class="w"> </span>nl80211<span class="w"> </span><span class="p">&amp;</span>
-sudo<span class="w"> </span>dhclient<span class="w"> </span>wlan0
-</code></pre></div>
-<p>5) Crear un AP sencillo con hostapd (modo infraestructura) — ejemplo mínimo:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># /etc/hostapd/hostapd.conf</span>
-<span class="nv">interface</span><span class="o">=</span>wlan0
-<span class="nv">ssid</span><span class="o">=</span>AP_prueba
-<span class="nv">channel</span><span class="o">=</span><span class="m">6</span>
-<span class="nv">hw_mode</span><span class="o">=</span>g
-<span class="nv">wpa</span><span class="o">=</span><span class="m">2</span>
-<span class="nv">wpa_passphrase</span><span class="o">=</span>prueba1234
-
-<span class="c1"># Iniciar hostapd</span>
-sudo<span class="w"> </span>hostapd<span class="w"> </span>/etc/hostapd/hostapd.conf
-</code></pre></div>
-<p>6) Herramientas de diagnóstico:</p>
-<div class="highlight"><pre><span></span><code><span class="c1"># Comprobar señal y enlace</span>
-iw<span class="w"> </span>dev<span class="w"> </span>wlan0<span class="w"> </span>link
-<span class="c1"># Traceroute/ping para comprobar conectividad</span>
-ping<span class="w"> </span>-c<span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">8</span>.8.8.8
-traceroute<span class="w"> </span><span class="m">8</span>.8.8.8
-</code></pre></div>
-<hr />
 
 
 

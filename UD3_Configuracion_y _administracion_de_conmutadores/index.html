@@ -1,0 +1,2884 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://cizacas.github.io/PAR26-27-Apuntes/UD3_Configuracion_y%20_administracion_de_conmutadores/">
+      
+      
+        <link rel="prev" href="../UD2_Integracion_%20de_elementos_en_una_red/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Unidad 3: Configuración y administración de conmutadores - Planificación y Administración de Redes</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#unidad-3-configuracion-y-administracion-de-conmutadores" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href=".." title="Planificación y Administración de Redes" class="md-header__button md-logo" aria-label="Planificación y Administración de Redes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Planificación y Administración de Redes
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Unidad 3: Configuración y administración de conmutadores
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Planificación y Administración de Redes" class="md-nav__button md-logo" aria-label="Planificación y Administración de Redes" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Planificación y Administración de Redes
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introducción
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD1_caracterizacion_de_redes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidad 1: Caracterización de Redes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../UD2_Integracion_%20de_elementos_en_una_red/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidad 2: Integración de elementos en una red
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidad 3: Configuración y administración de conmutadores
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidad 3: Configuración y administración de conmutadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-segmentacion-de-la-red-y-conmutadores-conceptos-y-conexion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Segmentación de la red y conmutadores: conceptos y conexión
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Segmentación de la red y conmutadores: conceptos y conexión">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-funcionamiento-de-un-conmutador-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Funcionamiento de un conmutador (switch)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-dominios-de-colision-y-de-broadcast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Dominios de colisión y de broadcast
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-segmentacion-de-la-red-y-ventajas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Segmentación de la red y ventajas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-segmentacion-logica-con-vlan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Segmentación lógica con VLAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-tipos-de-conmutadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Tipos de conmutadores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-conexion-de-conmutadores-y-estaciones-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Conexión de conmutadores y estaciones de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-indicadores-luminosos-leds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Indicadores luminosos (LEDs)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-acceso-al-modo-de-configuracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Acceso al modo de configuración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Acceso al modo de configuración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-metodos-de-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Métodos de acceso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-modos-de-la-cli-de-cisco-ios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Modos de la CLI de Cisco IOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-configuracion-basica-inicial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Configuración básica inicial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-configurar-acceso-remoto-seguro-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Configurar acceso remoto seguro (SSH)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-archivos-de-configuracion-y-sistema-operativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Archivos de configuración y sistema operativo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Archivos de configuración y sistema operativo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-archivos-y-memorias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Archivos y memorias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-copias-de-seguridad-y-restauracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Copias de seguridad y restauración
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-actualizacion-del-sistema-operativo-ios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Actualización del sistema operativo (IOS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tabla-de-direcciones-mac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Tabla de direcciones MAC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Tabla de direcciones MAC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-aprendizaje-y-reenvio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Aprendizaje y reenvío
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-configuracion-dinamica-y-estatica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Configuración dinámica y estática
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-administracion-y-verificacion-de-la-tabla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Administración y verificación de la tabla
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-seguridad-de-puerto-port-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Seguridad de puerto (Port Security)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Seguridad de puerto (Port Security)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-conceptos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Conceptos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-configuracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Configuración
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-verificacion-y-recuperacion-de-un-puerto-err-disabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Verificación y recuperación de un puerto err-disabled
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-buenas-practicas-en-puertos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Buenas prácticas en puertos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-seguimiento-de-incidencias-comandos-show-y-diagnostico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Seguimiento de incidencias: comandos show y diagnóstico
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Seguimiento de incidencias: comandos show y diagnóstico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-comandos-de-verificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Comandos de verificación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-errores-tipicos-en-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Errores típicos en interfaces
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-metodologia-de-resolucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Metodología de resolución
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-spanning-tree-protocol-stp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Spanning Tree Protocol (STP)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Spanning Tree Protocol (STP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-problema-bucles-en-capa-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Problema: bucles en capa 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-funcionamiento-de-stp-8021d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Funcionamiento de STP (802.1D)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-variantes-de-stp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Variantes de STP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-verificacion-de-stp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Verificación de STP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-seleccion-del-puente-raiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Selección del puente raíz
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Selección del puente raíz">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-bridge-id-y-proceso-de-eleccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Bridge ID y proceso de elección
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-modificar-la-prioridad-y-el-coste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Modificar la prioridad y el coste
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-proteccion-portfast-y-bpdu-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Protección: PortFast y BPDU Guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-conclusion-como-interactuan-los-apartados-8-y-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Conclusión: cómo interactúan los apartados 8 y 9
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-resumen-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Resumen de comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#indice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Indice
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-segmentacion-de-la-red-y-conmutadores-conceptos-y-conexion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Segmentación de la red y conmutadores: conceptos y conexión
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Segmentación de la red y conmutadores: conceptos y conexión">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-funcionamiento-de-un-conmutador-switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Funcionamiento de un conmutador (switch)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-dominios-de-colision-y-de-broadcast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Dominios de colisión y de broadcast
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-segmentacion-de-la-red-y-ventajas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Segmentación de la red y ventajas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-segmentacion-logica-con-vlan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Segmentación lógica con VLAN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-tipos-de-conmutadores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Tipos de conmutadores
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#16-conexion-de-conmutadores-y-estaciones-de-trabajo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Conexión de conmutadores y estaciones de trabajo
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-indicadores-luminosos-leds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Indicadores luminosos (LEDs)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-acceso-al-modo-de-configuracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Acceso al modo de configuración
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Acceso al modo de configuración">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-metodos-de-acceso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Métodos de acceso
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-modos-de-la-cli-de-cisco-ios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Modos de la CLI de Cisco IOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-configuracion-basica-inicial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Configuración básica inicial
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-configurar-acceso-remoto-seguro-ssh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Configurar acceso remoto seguro (SSH)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-archivos-de-configuracion-y-sistema-operativo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Archivos de configuración y sistema operativo
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Archivos de configuración y sistema operativo">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-archivos-y-memorias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Archivos y memorias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-copias-de-seguridad-y-restauracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Copias de seguridad y restauración
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-actualizacion-del-sistema-operativo-ios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Actualización del sistema operativo (IOS)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tabla-de-direcciones-mac" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Tabla de direcciones MAC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Tabla de direcciones MAC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-aprendizaje-y-reenvio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Aprendizaje y reenvío
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-configuracion-dinamica-y-estatica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Configuración dinámica y estática
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-administracion-y-verificacion-de-la-tabla" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Administración y verificación de la tabla
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-seguridad-de-puerto-port-security" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Seguridad de puerto (Port Security)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Seguridad de puerto (Port Security)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61-conceptos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 Conceptos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62-configuracion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 Configuración
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#63-verificacion-y-recuperacion-de-un-puerto-err-disabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Verificación y recuperación de un puerto err-disabled
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#64-buenas-practicas-en-puertos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Buenas prácticas en puertos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-seguimiento-de-incidencias-comandos-show-y-diagnostico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Seguimiento de incidencias: comandos show y diagnóstico
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Seguimiento de incidencias: comandos show y diagnóstico">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-comandos-de-verificacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Comandos de verificación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-errores-tipicos-en-interfaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Errores típicos en interfaces
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-metodologia-de-resolucion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Metodología de resolución
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-spanning-tree-protocol-stp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Spanning Tree Protocol (STP)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Spanning Tree Protocol (STP)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-problema-bucles-en-capa-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Problema: bucles en capa 2
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-funcionamiento-de-stp-8021d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Funcionamiento de STP (802.1D)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-variantes-de-stp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Variantes de STP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-verificacion-de-stp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Verificación de STP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-seleccion-del-puente-raiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Selección del puente raíz
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Selección del puente raíz">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-bridge-id-y-proceso-de-eleccion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Bridge ID y proceso de elección
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-modificar-la-prioridad-y-el-coste" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Modificar la prioridad y el coste
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-proteccion-portfast-y-bpdu-guard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Protección: PortFast y BPDU Guard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-conclusion-como-interactuan-los-apartados-8-y-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Conclusión: cómo interactúan los apartados 8 y 9
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-resumen-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Resumen de comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="unidad-3-configuracion-y-administracion-de-conmutadores">Unidad 3 – Configuración y administración de conmutadores <!-- omit from toc --><a class="headerlink" href="#unidad-3-configuracion-y-administracion-de-conmutadores" title="Permanent link">&para;</a></h1>
+<p><strong>Módulo:</strong> Planificación y Administración de Redes</p>
+<p><strong>RA3:</strong> Administra conmutadores estableciendo opciones de configuración para su integración en la red.</p>
+<hr />
+<h2 id="indice">Indice<!-- omit from toc --><a class="headerlink" href="#indice" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#1-segmentación-de-la-red-y-conmutadores-conceptos-y-conexión">1. Segmentación de la red y conmutadores: conceptos y conexión</a></li>
+<li><a href="#11-funcionamiento-de-un-conmutador-switch">1.1 Funcionamiento de un conmutador (switch)</a></li>
+<li><a href="#12-dominios-de-colisión-y-de-broadcast">1.2 Dominios de colisión y de broadcast</a></li>
+<li><a href="#13-segmentación-de-la-red-y-ventajas">1.3 Segmentación de la red y ventajas</a></li>
+<li><a href="#14-segmentación-lógica-con-vlan">1.4 Segmentación lógica con VLAN</a></li>
+<li><a href="#15-tipos-de-conmutadores">1.5 Tipos de conmutadores</a></li>
+<li><a href="#16-conexión-de-conmutadores-y-estaciones-de-trabajo">1.6 Conexión de conmutadores y estaciones de trabajo</a></li>
+<li><a href="#2-indicadores-luminosos-leds">2. Indicadores luminosos (LEDs)</a></li>
+<li><a href="#3-acceso-al-modo-de-configuración">3. Acceso al modo de configuración</a></li>
+<li><a href="#31-métodos-de-acceso">3.1 Métodos de acceso</a></li>
+<li><a href="#32-modos-de-la-cli-de-cisco-ios">3.2 Modos de la CLI de Cisco IOS</a></li>
+<li><a href="#33-configuración-básica-inicial">3.3 Configuración básica inicial</a></li>
+<li><a href="#34-configurar-acceso-remoto-seguro-ssh">3.4 Configurar acceso remoto seguro (SSH)</a></li>
+<li><a href="#4-archivos-de-configuración-y-sistema-operativo">4. Archivos de configuración y sistema operativo</a></li>
+<li><a href="#41-archivos-y-memorias">4.1 Archivos y memorias</a></li>
+<li><a href="#42-copias-de-seguridad-y-restauración">4.2 Copias de seguridad y restauración</a></li>
+<li><a href="#43-actualización-del-sistema-operativo-ios">4.3 Actualización del sistema operativo (IOS)</a></li>
+<li><a href="#5-tabla-de-direcciones-mac">5. Tabla de direcciones MAC</a></li>
+<li><a href="#51-aprendizaje-y-reenvío">5.1 Aprendizaje y reenvío</a></li>
+<li><a href="#52-configuración-dinámica-y-estática">5.2 Configuración dinámica y estática</a></li>
+<li><a href="#53-administración-y-verificación-de-la-tabla">5.3 Administración y verificación de la tabla</a></li>
+<li><a href="#6-seguridad-de-puerto-port-security">6. Seguridad de puerto (Port Security)</a></li>
+<li><a href="#61-conceptos">6.1 Conceptos</a></li>
+<li><a href="#62-configuración">6.2 Configuración</a></li>
+<li><a href="#63-verificación-y-recuperación-de-un-puerto-err-disabled">6.3 Verificación y recuperación de un puerto err-disabled</a></li>
+<li><a href="#64-buenas-prácticas-en-puertos">6.4 Buenas prácticas en puertos</a></li>
+<li><a href="#7-seguimiento-de-incidencias-comandos-show-y-diagnóstico">7. Seguimiento de incidencias: comandos show y diagnóstico</a></li>
+<li><a href="#71-comandos-de-verificación">7.1 Comandos de verificación</a></li>
+<li><a href="#72-errores-típicos-en-interfaces">7.2 Errores típicos en interfaces</a></li>
+<li><a href="#73-metodología-de-resolución">7.3 Metodología de resolución</a></li>
+<li><a href="#8-spanning-tree-protocol-stp">8. Spanning Tree Protocol (STP)</a></li>
+<li><a href="#81-problema-bucles-en-capa-2">8.1 Problema: bucles en capa 2</a></li>
+<li><a href="#82-funcionamiento-de-stp-8021d">8.2 Funcionamiento de STP (802.1D)</a></li>
+<li><a href="#83-variantes-de-stp">8.3 Variantes de STP</a></li>
+<li><a href="#84-verificación-de-stp">8.4 Verificación de STP</a></li>
+<li><a href="#9-selección-del-puente-raíz">9. Selección del puente raíz</a></li>
+<li><a href="#91-bridge-id-y-proceso-de-elección">9.1 Bridge ID y proceso de elección</a></li>
+<li><a href="#92-modificar-la-prioridad-y-el-coste">9.2 Modificar la prioridad y el coste</a></li>
+<li><a href="#93-protección-portfast-y-bpdu-guard">9.3 Protección: PortFast y BPDU Guard</a></li>
+<li><a href="#94-conclusión-cómo-interactúan-los-apartados-8-y-9">9.4 Conclusión: cómo interactúan los apartados 8 y 9</a></li>
+<li><a href="#10-resumen-de-comandos">10. Resumen de comandos</a></li>
+</ul>
+<hr />
+<h2 id="1-segmentacion-de-la-red-y-conmutadores-conceptos-y-conexion">1. Segmentación de la red y conmutadores: conceptos y conexión<a class="headerlink" href="#1-segmentacion-de-la-red-y-conmutadores-conceptos-y-conexion" title="Permanent link">&para;</a></h2>
+<p><em>(CE-a: Se han conectado conmutadores entre sí y con las estaciones de trabajo.)</em>
+Actualmente, las empresas dedican gran cantidad de recursos a ofrecer una cierta seguridad en su red corporativa y en su accesibilidad hacia o desde Internet. Pero <strong>Pregunta</strong>¿qué se puede hacer para garantizar la seguridad de los entornos de red? <strong>La respuesta</strong> es la <code>segmentación de redes</code>.</p>
+<p><code>La segmentación de redes</code> es una técnica de seguridad que divide una red en subredes más pequeñas, lo que permite separar las subredes y otorgar controles y servicios de <strong>seguridad</strong> únicos para cada una de ellas. También se consigue <strong>reducir y optimizar</strong> el tráfico generado en la red, además de permitir <strong>controlar</strong> más eficazmente el flujo de tráfico.
+El conjunto de filtros o controles que se aplica a cada segmento de la red se denomina <code>políticas de segmentación</code>.</p>
+<p>La segmentación de redes se basa en:
+1. Dividir la red en segmentos físicos o virtuales.
+2. Distribuir los recursos disponibles entre los distintos segmentos.
+3. Utilizar para la segmentación dispositivos como switches, puentes o routers.</p>
+<p>El proceso de segmentación se realiza utilizando uno de estos dos métodos: la segmentación física y la segmentación lógica.</p>
+<ul>
+<li>
+<p><strong>Segmentación física</strong>: requiere aparatos hardware (enrutador, conmutadores, firewalls) para separar una red en secciones discretas. Estos aparatos controlan el tráfico que puede entrar y salir de cada sección mediante políticas de segmentación, que pueden configurarse según criterios específicos (p.ej.: origen del tráfico, destino..). La segmentación física (también llamada segmentación basada en el perímetro) suele ser cara y laboriosa de configurar y mantener. Y funciona bajo el supuesto de que las organizaciones mantengan un perímetro de red físico.</p>
+</li>
+<li>
+<p><strong>Segmentación lógica</strong>: con la llegada de la computación en la nube, este perímetro prácticamente ha desaparecido. Los usuarios pueden acceder a los datos y a las aplicaciones a través de Internet, en lugar de las redes internas, o utilizando una infraestructura local se permite conectarse a recursos internos desde dispositivos y software externos.</p>
+</li>
+</ul>
+<p>La segmentación lógica, o <strong>segmentación de red virtual</strong>, utiliza software para dividir una red en secciones más pequeñas. Estos segmentos pueden crearse mediante <code>subredes</code>, <code>redes de área local virtuales</code> (VLAN) y <code>esquemas de direccionamiento de red</code>.</p>
+<ul>
+<li>
+<p><code>Las subredes</code> ayudan a dividir una red en segmentos más pequeños, permitiendo así que el tráfico de red recorra una distancia más corta sin pasar por enrutadores innecesarios para llegar a su destino.</p>
+</li>
+<li>
+<p><code>Las VLAN</code> dividen el tráfico de una única red física en dos redes, sin necesidad de disponer de varias conexiones de enrutador o de Internet para dirigir el tráfico de la red a diferentes destinos.</p>
+</li>
+<li>
+<p><code>Los esquemas de direccionamiento de red</code> crean segmentos de red dividiendo los recursos de red entre varias subredes de capa 3.</p>
+</li>
+</ul>
+<p><strong>Un poco de historia.</strong> Ethernet nació en 1973 en Xerox PARC (Robert Metcalfe) como un <strong>bus de coaxial compartido</strong> (10Base5): todos los equipos formaban un único dominio de colisión y cuantos más equipos, más colisiones. Se estandarizó como <strong>IEEE 802.3</strong> (1983).</p>
+<p><img alt="colision" src="../img/colision1.png" /></p>
+<p>1 dominio de colisión</p>
+<p>Unos años después fue sustituido por <strong>10BaseT</strong>, que utilizaba un <code>concentrador o hub</code> en lugar del cable troncal.</p>
+<p><strong>Ventajas (hub):</strong> </p>
+<ol>
+<li>El hub regenera la señal, útil en caso de interferencias. </li>
+<li>Si un cable falla solo desconecta a un solo equipo.</li>
+</ol>
+<p><strong>Inconvenientes (hub):</strong> </p>
+<ol>
+<li>Una trama de un equipo puede colisionar con una trama de otro. Ambas se convertirán en ruido que será retransmitido a todos los demás equipos. </li>
+<li>Solo un equipo puede enviar una trama cada vez, luego todos comparten el ancho de banda de la red.</li>
+<li>Si un equipo transmite y no hay colisión la trama llega a todos los equipos, generando tráfico innecesario y reduciendo la seguridad.</li>
+</ol>
+<p><img alt="hub" src="../img/Hub.png" /></p>
+<p>1 dominio de colisión</p>
+<p>La topología física será en estrella, pero la topología lógica seguirá siendo en bus, ya que el hub retransmite las tramas por todos sus puertos. Al aumentar el número de equipos las redes Ethernet con hub se congestionaban.</p>
+<p>La primera solución fue segmentar con <strong>puentes (bridges)</strong> que filtraban por MAC. <strong>El puente</strong> es un dispositivo de conexión con dos puertos capaz de filtrar tramas (retransmitir o no la trama que llega por un puerto al otro puerto en función de la dirección MAC de destino). Además, antes de retransmitir comprueba si el otro segmento de red está ocupado, en cuyo caso almacena la trama en memoria hasta que esté libre, así reduce las colisiones.</p>
+<p><img alt="puente" src="../img/puente.png" /></p>
+<p>2 dominios de colisión</p>
+<p>En 1990, Kalpana lanzó el primer <strong>switch Ethernet</strong> o conmutador comercial: un puente multipuerto con conmutación por hardware, por lo que son muy rápidos. La topología física es en estrella (switch en el centro), pero la topología lógica es punto a punto, es decir, <em>los switches solo retransmiten la trama por el puerto donde está el destinatario</em>.
+Al igual que los puentes, <em>aíslan las colisiones</em>, mantienen el ancho de banda en cada puerto y <em>no generan tráfico innecesario</em>, por lo que aumentan el rendimiento de la red.</p>
+<p><img alt="switch" src="../img/switch.png" /></p>
+<p>4 dominios de colisión.
+El switch permite dividir la red aislando  dominios de colisión</p>
+<p>En 1998 llegó <strong>IEEE 802.1Q (VLAN)</strong>, que permitió segmentar de forma lógica sin cambiar el cableado.</p>
+<p><strong>Actualmente.</strong> La segmentación ya no se limita al perímetro: se aplica <strong>microsegmentación</strong> (políticas por aplicación o por equipo, modelo <em>Zero Trust</em>) y VLAN/VXLAN en centros de datos y redes en la nube. Los switches de acceso son <em>gestionados</em>, con VLAN por función (usuarios, voz, invitados, servidores, IoT) y velocidades de 1 a 100 Gbps.</p>
+<pre class="mermaid"><code>timeline
+    title Evolución de la conectividad en capa 2
+    1973 : Ethernet en bus coaxial (Xerox PARC)
+    1983 : IEEE 802.3 - 10Base5/10BaseT con hubs
+    1990 : Puentes y primer switch comercial (Kalpana)
+    1998 : IEEE 802.1Q - VLAN
+    Hoy : Microsegmentación, Zero Trust, switches gestionados 10/25/100G</code></pre>
+<h3 id="11-funcionamiento-de-un-conmutador-switch">1.1 Funcionamiento de un conmutador (switch)<a class="headerlink" href="#11-funcionamiento-de-un-conmutador-switch" title="Permanent link">&para;</a></h3>
+<p>Un <strong>conmutador</strong> es un dispositivo de <strong>capa 2</strong> (enlace de datos, modelo OSI) que reenvía tramas Ethernet en función de la <strong>dirección MAC de destino</strong>. Cada puerto es un <strong>dominio de colisión</strong> independiente (en full‑duplex no hay colisiones), pero todos los puertos pertenecen al mismo <strong>dominio de broadcast</strong> salvo que se segmente con VLAN.</p>
+<p>Operaciones básicas:</p>
+<ol>
+<li>
+<p><strong>Aprender:</strong> anota la MAC de origen de cada trama y el puerto por el que entra.</p>
+</li>
+<li>
+<p><strong>Reenviar / filtrar:</strong> si conoce la MAC de destino, envía la trama solo por ese puerto. El reenvio es la principal función del switch. Consiste en reenviar la trama que le llega por el puerto adecuado, usando su tabla MAC. El filtrado es cuando en lugar reenviar la trama decide descartarla. Situaciones en la que un swith realiza un filtrado:</p>
+</li>
+<li>
+<p>El switch nunca reenvía una trama por el puerto que llegó.</p>
+</li>
+<li>Cuando detecta una trama corrupta por colisión.</li>
+<li>Cuando detecta un fallo en la comprobación de errores CRC.</li>
+<li>
+<p>Cuando la dirección MAC o un puerto específico, que afecta al envío de la trama, es bloqueado mediante <strong>seguridad de puerto.</strong>  (en la práctica PR03_2_MAC_DHCPv4)</p>
+</li>
+<li>
+<p><strong>Inundar (flooding):</strong> si la MAC de destino es desconocida, broadcast o multicast, la envía por todos los puertos excepto por el de entrada. Cuando el equipo de destino reciba la trama, devolverá una respuesta, con lo que el switch ya sabe el puerto asociado a la MAC destino, y creará una fila en su tabla MAC. El switch también realiza la inundación si recibe una trama de difusión. En las tramas de difusión (broadcast) la MAC destino tiene valor: 0xFFFFFFFFFFFF.</p>
+</li>
+<li>
+<p><strong>Evitar bucles con otros switches:</strong> mediante STP. A veces es aconsejable <code>la conexión entre switches con cierta redundancia</code>, para evitar que alguno se congestione, o que un fallo de funcionamiento o suministro desconecte una parte de la red. Esta redundancia crea bucles que pueden suponer un problema, ya que las tramas de difusión pueden estar circulando indefinidamente por la red, provocando lo que se llama <code>tormenta de broadcast</code>.
+Para evitar los bucles algunos switches incorporan el <strong>protocolo STP (Spanning Tree Protocol)</strong>, que elimina los bucles bloqueando determinadas interfaces de los switches que causan los bucles. El funcionamiento del protocolo es automático y transparente a los usuarios. El bloqueo de puertos es dinámico y puede cambiar si se producen variaciones en la red. Esto es posible porque los switches se comunican entre sí mediante tramas especiales.
+Un inconveniente de este protocolo es que resulta lento, por lo que han aparecido variantes del mismo como <strong>RSTP (Rapid Spanning Tree Protocol).</strong></p>
+</li>
+<li>
+<p><strong>Aprendizaje de direcciones MAC:</strong> el switch dispone de una tabla dinámica en memoria RAM, que asocia cada puerto con la dirección MAC del equipo conectado. En un principio la tabla está vacía. Cuando llega una trama al switch examina la dirección MAC de origen, si la dirección no está en la tabla MAC, este crea una nueva fila con la dirección MAC origen y el puerto por el que llegó la trama.</p>
+</li>
+<li>
+<p><strong>Actualización de direcciones MAC:</strong> las <code>entradas dinámicas</code> de la tabla MAC tienen un tiempo de vida predeterminado. Cuando ese tiempo expira, la entrada desaparece de la tabla. Sin embargo, cada vez que una trama llega al switch a través del mismo puerto, el contador se reinicia evitando que la entrada se borre.
+En Packet Tracer el tiempo de vida de cada entrada dinámica es de 5 minutos.
+Para evitar que las entradas desaparezcan, el administrador puede incluir <code>entradas estáticas</code> en la tabla MAC. Estas entradas no tienen tiempo de vida y permanecen en la tabla MAC mientras no se desconecte el puerto o el switch.</p>
+</li>
+</ol>
+<p><strong>Métodos de conmutación de tramas (técnicas de reenvío)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Qué examina antes de reenviar</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Store‑and‑forward</strong></td>
+<td>Trama completa (64‑1518 bytes) y CRC</td>
+<td>Descarta tramas erróneas; mayor latencia. Habitual en redes corporativas</td>
+</tr>
+<tr>
+<td><strong>Cut‑through</strong></td>
+<td>Solo los 6 primeros bytes (MAC destino)</td>
+<td>Mínima latencia; reenvía tramas erróneas. Pequeños grupos de trabajo</td>
+</tr>
+<tr>
+<td><strong>Fragment‑free</strong></td>
+<td>Los primeros 64 bytes</td>
+<td>Evita propagar fragmentos de colisión</td>
+</tr>
+<tr>
+<td><strong>Adaptativo</strong></td>
+<td>Cambia de método según la tasa de errores</td>
+<td>Equilibrio automático</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-dominios-de-colision-y-de-broadcast">1.2 Dominios de colisión y de broadcast<a class="headerlink" href="#12-dominios-de-colision-y-de-broadcast" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Dominio de colisión:</strong> conjunto de equipos cuyas tramas pueden colisionar al compartir el medio (CSMA/CD, half‑duplex).</li>
+<li><strong>Dominio de broadcast:</strong> conjunto de equipos que reciben una trama de difusión (<code>FF:FF:FF:FF:FF:FF</code>) enviada por cualquiera de ellos.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Capa</th>
+<th>Dominios de colisión</th>
+<th>Dominios de broadcast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Concentrador (hub)</strong></td>
+<td>1</td>
+<td>1 para todos los puertos</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Conmutador (switch)</strong></td>
+<td>2</td>
+<td><strong>1 por puerto</strong></td>
+<td>1 (todos los puertos, salvo VLAN)</td>
+</tr>
+<tr>
+<td><strong>Router</strong></td>
+<td>3</td>
+<td>1 por interfaz</td>
+<td><strong>1 por interfaz</strong> (no reenvía broadcast)</td>
+</tr>
+<tr>
+<td><strong>Switch con VLAN</strong></td>
+<td>2</td>
+<td>1 por puerto</td>
+<td>1 por VLAN</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>graph TD
+    R[Router] --- SW1[Switch 1]
+    R --- SW2[Switch 2]
+    SW1 --- A[PC A]
+    SW1 --- B[PC B]
+    SW2 --- C[PC C]
+    SW2 --- D[PC D]</code></pre>
+<p>En el esquema: <strong>2 dominios de broadcast</strong> (uno por interfaz del router) y <strong>6 dominios de colisión</strong> (uno por cada enlace punto a punto: 2 enlaces router‑switch y 4 enlaces switch‑PC). Los hubs aumentan la colisión; los switches la eliminan en full‑duplex, pero <strong>no</strong> limitan el broadcast: eso lo hacen los routers y las VLAN.</p>
+<p>Consecuencias de un dominio de broadcast grande: más tráfico ARP/DHCP, uso de CPU de los equipos, menor seguridad y mayor impacto de una tormenta de broadcast.</p>
+<h3 id="13-segmentacion-de-la-red-y-ventajas">1.3 Segmentación de la red y ventajas<a class="headerlink" href="#13-segmentacion-de-la-red-y-ventajas" title="Permanent link">&para;</a></h3>
+<p><strong>Segmentar</strong> es dividir una red en partes más pequeñas (segmentos) para controlar el tráfico.</p>
+<p>Tipos de segmentación:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Medio</th>
+<th>Efecto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Física</strong></td>
+<td>Sustituir hubs por switches; añadir switches</td>
+<td>Reduce dominios de colisión</td>
+</tr>
+<tr>
+<td><strong>Lógica en capa 2</strong></td>
+<td><strong>VLAN</strong></td>
+<td>Divide el dominio de broadcast sin hardware adicional</td>
+</tr>
+<tr>
+<td><strong>Lógica en capa 3</strong></td>
+<td>Routers / subredes IP (ver UD2, subnetting)</td>
+<td>Divide dominios de broadcast y permite filtrar (ACL)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ventajas:</strong></p>
+<ul>
+<li><strong>Rendimiento:</strong> reduce la congestión de la red, se mejora el rendimiento de la red, menos tráfico de difusión y colisiones; ancho de banda dedicado por puerto.</li>
+<li><strong>Seguridad:</strong> aislamiento entre departamentos (alumnos, profesores, invitados, servidores) y posibilidad de aplicar filtros entre segmentos.</li>
+<li><strong>Administración:</strong> equipos agrupados por función, no por ubicación física.</li>
+<li><strong>Fiabilidad:</strong> un fallo o una tormenta de broadcast queda acotado a su segmento.</li>
+<li><strong>Escalabilidad y coste:</strong> crecimiento ordenado y uso de la misma infraestructura física.</li>
+<li><strong>Minimiza el impacto de problemas de red:</strong> se pueden determinar las áreas con mayor riesgo para agregar una capa adicional de seguridad y reducir el impacto de las debilidades cibernéticas.</li>
+<li><strong>Controla el acceso de usuarios:</strong> las credenciales de invitados permiten a los visitantes de la red con permisos especiales acceder solo a segmentos de red autorizados. Esto protegerá los datos y los hará inaccesibles para los externos.</li>
+</ul>
+<h3 id="14-segmentacion-logica-con-vlan">1.4 Segmentación lógica con VLAN<a class="headerlink" href="#14-segmentacion-logica-con-vlan" title="Permanent link">&para;</a></h3>
+<p>Una <strong>VLAN</strong> (IEEE 802.1Q) es un dominio de broadcast lógico dentro de uno o varios switches. Los equipos de distintas VLAN <strong>no se comunican</strong> sin un dispositivo de capa 3 (router o switch L3). Se suele asociar una subred IP a cada VLAN.</p>
+<ul>
+<li><strong>Puerto de acceso:</strong> pertenece a una sola VLAN; la trama viaja sin etiqueta.</li>
+<li><strong>Puerto troncal (trunk):</strong> transporta varias VLAN entre switches con etiqueta 802.1Q (4 bytes). Tiene una <strong>VLAN nativa</strong> (sin etiquetar).</li>
+<li>Rangos: VLAN 1 (por defecto, no se puede borrar), 2‑1001 (normal), 1006‑4094 (extendida).</li>
+</ul>
+<div class="highlight"><pre><span></span><code>SW1(config)# vlan 10
+SW1(config-vlan)# name ALUMNOS
+SW1(config-vlan)# vlan 20
+SW1(config-vlan)# name PROFESORES
+SW1(config-vlan)# exit
+
+SW1(config)# interface range fa0/1 - 10
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport access vlan 10
+
+SW1(config)# interface gi0/1
+SW1(config-if)# switchport mode trunk
+SW1(config-if)# switchport trunk native vlan 99
+SW1(config-if)# switchport trunk allowed vlan 10,20,99
+</code></pre></div>
+<p>Verificación: <code>show vlan brief</code>, <code>show interfaces trunk</code>, <code>show interfaces fa0/1 switchport</code>.</p>
+<p>La comunicación entre VLAN requiere enrutamiento: <em>router‑on‑a‑stick</em> (subinterfaces con <code>encapsulation dot1Q &lt;vlan&gt;</code>) o un switch de capa 3 con interfaces <code>interface vlan X</code>.</p>
+<h3 id="15-tipos-de-conmutadores">1.5 Tipos de conmutadores<a class="headerlink" href="#15-tipos-de-conmutadores" title="Permanent link">&para;</a></h3>
+<p>Clasificación por <strong>software</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No gestionable</strong></td>
+<td>Sin configuración (plug &amp; play). Uso doméstico.</td>
+</tr>
+<tr>
+<td><strong>Gestionable de capa 2 (administrable)</strong></td>
+<td>Con CLI/web/SNMP: VLAN, STP, seguridad, QoS... (p. ej., Cisco IOS).</td>
+</tr>
+<tr>
+<td><strong>Multicapa (capa 3)</strong></td>
+<td>Además de conmutar, enrutan entre VLAN (IP) y pueden actuar en capas 4‑7.</td>
+</tr>
+</tbody>
+</table>
+<p>Clasificación por <strong>hardware</strong> :</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fijos</strong></td>
+<td>Puertos y funciones fijos, sin posibilidad de ampliación.</td>
+</tr>
+<tr>
+<td><strong>Apilables</strong></td>
+<td>Se conectan por un puerto <em>stack</em> y funcionan como un único conmutador lógico con <strong>una sola IP</strong> de gestión.</td>
+</tr>
+<tr>
+<td><strong>Modulares (chasis)</strong></td>
+<td>Admiten tarjetas/módulos intercambiables; flexibles pero <strong>más caros</strong>.</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>PoE</strong> (Power over Ethernet, 802.3af/at/bt) no es un tipo de conmutador, sino una <strong>característica</strong> que puede tener cualquiera de ellos: alimenta por el cable de red a teléfonos IP, cámaras y puntos de acceso.</p>
+</blockquote>
+<p><img alt="tiposswitch" src="../img/tswitch.png" /></p>
+<h3 id="16-conexion-de-conmutadores-y-estaciones-de-trabajo">1.6 Conexión de conmutadores y estaciones de trabajo<a class="headerlink" href="#16-conexion-de-conmutadores-y-estaciones-de-trabajo" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Switch ↔ PC / servidor / impresora:</strong> cable de par trenzado <strong>directo</strong> (straight‑through).</li>
+<li><strong>Switch ↔ switch:</strong> históricamente cable <strong>cruzado</strong>; hoy <strong>Auto‑MDIX</strong> detecta el tipo de cable y permite usar directo o cruzado indistintamente.</li>
+<li><strong>Enlaces troncales (uplinks):</strong> puertos GigabitEthernet o fibra (SFP) entre conmutadores.</li>
+<li>Limitación de longitud en cobre: <strong>100 m</strong> por segmento.</li>
+<li>Se pueden agregar enlaces con <strong>EtherChannel</strong> (LACP) para sumar ancho de banda y dar redundancia.</li>
+</ul>
+<pre class="mermaid"><code>graph TD
+    SW1[Switch SW1] ---|Gi0/1 - Gi0/1| SW2[Switch SW2]
+    SW1 --- PC1[PC1]
+    SW1 --- PC2[PC2]
+    SW2 --- PC3[PC3]
+    SW2 --- SRV[Servidor]</code></pre>
+<p><strong>Verificación de la conexión</strong> (consola del switch):</p>
+<div class="highlight"><pre><span></span><code>Switch# show interfaces status
+Switch# show cdp neighbors
+Switch# show ip interface brief
+</code></pre></div>
+<p><code>show cdp neighbors</code> (o <code>show lldp neighbors</code>) permite descubrir qué equipo hay al otro lado de cada enlace.</p>
+<hr />
+<h2 id="2-indicadores-luminosos-leds">2. Indicadores luminosos (LEDs)<a class="headerlink" href="#2-indicadores-luminosos-leds" title="Permanent link">&para;</a></h2>
+<p><em>(CE-b: Se ha interpretado la información que proporcionan los «leds» del conmutador.)</em></p>
+<p><strong>Un poco de historia.</strong> Los primeros equipos de red (hubs y puentes) solo tenían un LED de alimentación y otro de actividad por puerto. Con los switches gestionables, los fabricantes añadieron LEDs de <strong>velocidad, dúplex, PoE</strong> y estado del sistema, para diagnosticar a simple vista sin conectarse.</p>
+<p><strong>Actualmente.</strong> Los LEDs siguen siendo la <strong>primera herramienta de diagnóstico</strong> en el armario de comunicaciones: permiten ver si un enlace está activo (verde fijo), hay tráfico (verde parpadeante), un puerto está bloqueado por STP o deshabilitado (ámbar) y qué puertos alimentan dispositivos PoE (cámaras IP, teléfonos, puntos de acceso).</p>
+<pre class="mermaid"><code>flowchart LR
+    A[Mirar LED del puerto] --&gt; B{¿Apagado?}
+    B -- Sí --&gt; C[Revisar cable, extremo remoto y shutdown]
+    B -- No --&gt; D{¿Ámbar?}
+    D -- Sí --&gt; E[STP bloqueando o port-security/err-disabled]
+    D -- No --&gt; F[Verde: enlace OK; parpadeo = tráfico]</code></pre>
+<p>Los conmutadores Cisco Catalyst tienen LEDs de sistema y un LED por puerto. El botón <strong>MODE</strong> cambia lo que muestran los LEDs de puerto (STAT, DUPLEX, SPEED, PoE).</p>
+<table>
+<thead>
+<tr>
+<th>LED</th>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SYST</strong> (sistema)</td>
+<td>Apagado</td>
+<td>Sin alimentación</td>
+</tr>
+<tr>
+<td></td>
+<td>Verde</td>
+<td>Funcionamiento normal</td>
+</tr>
+<tr>
+<td></td>
+<td>Ámbar</td>
+<td>Recibe alimentación pero no funciona correctamente (fallo)</td>
+</tr>
+<tr>
+<td><strong>RPS</strong></td>
+<td>Verde / ámbar / apagado</td>
+<td>Fuente de alimentación redundante OK / fallo / no conectada</td>
+</tr>
+<tr>
+<td><strong>Puerto (STAT)</strong></td>
+<td>Apagado</td>
+<td>Sin enlace (sin cable, extremo apagado)</td>
+</tr>
+<tr>
+<td></td>
+<td>Verde fijo</td>
+<td>Enlace activo</td>
+</tr>
+<tr>
+<td></td>
+<td>Verde parpadeante</td>
+<td>Actividad (tráfico)</td>
+</tr>
+<tr>
+<td></td>
+<td>Verde/ámbar alterno</td>
+<td>Fallo de enlace</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Ámbar fijo</strong></td>
+<td>Puerto bloqueado por <strong>STP</strong> (no reenvía) o shutdown por seguridad. Tras activarse, STP lo mantiene ámbar unos 30 s antes de ponerlo en verde.</td>
+</tr>
+<tr>
+<td></td>
+<td>Ámbar parpadeante</td>
+<td>Puerto bloqueado por STP con actividad (BPDU)</td>
+</tr>
+<tr>
+<td><strong>Modo DUPLEX</strong></td>
+<td>Apagado / verde</td>
+<td>Half‑duplex / full‑duplex</td>
+</tr>
+<tr>
+<td><strong>Modo SPEED</strong></td>
+<td>Apagado / verde parpadeante / verde</td>
+<td>10 Mbps / 100 Mbps / 1000 Mbps</td>
+</tr>
+<tr>
+<td><strong>Modo PoE</strong></td>
+<td>Verde / ámbar parpadeante / apagado</td>
+<td>Alimentando dispositivo / fallo PoE / sin PoE</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Los colores exactos dependen del modelo; hay que consultar la guía de hardware del fabricante.</p>
+</blockquote>
+<p>Ejemplo de diagnóstico: puerto en <strong>ámbar fijo</strong> ⇒ comprobar <code>show spanning-tree</code> y <code>show port-security</code> (puerto <em>blocking</em> o <em>err‑disabled</em>).</p>
+<hr />
+<h2 id="3-acceso-al-modo-de-configuracion">3. Acceso al modo de configuración<a class="headerlink" href="#3-acceso-al-modo-de-configuracion" title="Permanent link">&para;</a></h2>
+<p><em>(CE-c: Se han utilizado distintos métodos para acceder al modo de configuración del conmutador.)</em></p>
+<p><strong>Un poco de historia.</strong> Los primeros equipos se configuraban <strong>solo por el puerto de consola</strong> (serie RS‑232) con un terminal. Después apareció la gestión remota por <strong>Telnet</strong> (texto plano, inseguro), la gestión por <strong>SNMP</strong> para monitorizar muchos equipos desde un NMS y las interfaces <strong>web</strong> para equipos sencillos. Los switches <em>no gestionables</em> (plug &amp; play) no se configuran.</p>
+<p><strong>Actualmente.</strong> Se desaconseja Telnet y se usa <strong>SSH</strong>, <strong>SNMPv3</strong> (autenticación y cifrado) y HTTPS. La consola (hoy RJ45 o USB) se reserva para la configuración inicial y recuperación. En redes grandes se automatiza con <strong>NETCONF/RESTCONF</strong>, APIs y gestión en la nube (p. ej., Cisco Meraki).</p>
+<pre class="mermaid"><code>flowchart TD
+    PC[Administrador] --&gt;|Cable de consola| C[Puerto consola: configuración inicial]
+    PC --&gt;|SSH 22| V[Líneas VTY: acceso remoto seguro]
+    PC --&gt;|HTTPS| W[Interfaz web]
+    NMS[NMS] --&gt;|SNMP| S[Agente SNMP / MIB]
+    C --&gt; SW((Conmutador))
+    V --&gt; SW
+    W --&gt; SW
+    S --&gt; SW</code></pre>
+<h3 id="31-metodos-de-acceso">3.1 Métodos de acceso<a class="headerlink" href="#31-metodos-de-acceso" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Medio</th>
+<th>Características</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Consola</strong> (out‑of‑band)</td>
+<td>Cable de consola (RJ‑45 a USB/DB‑9) + emulador de terminal (PuTTY, Tera Term, minicom)</td>
+<td>No necesita red ni IP. Es el único acceso en la primera configuración. Parámetros: <strong>9600 baudios, 8 bits de datos, sin paridad, 1 bit de stop, sin control de flujo</strong>.</td>
+</tr>
+<tr>
+<td><strong>Telnet</strong> (in‑band)</td>
+<td>Red, TCP/23</td>
+<td>Necesita IP en la VLAN de gestión. <strong>Inseguro</strong> (texto plano).</td>
+</tr>
+<tr>
+<td><strong>SSH</strong> (in‑band)</td>
+<td>Red, TCP/22</td>
+<td>Cifrado. Método recomendado.</td>
+</tr>
+<tr>
+<td><strong>Web (HTTP/HTTPS)</strong></td>
+<td>Navegador</td>
+<td>Interfaz gráfica; HTTPS preferible.</td>
+</tr>
+<tr>
+<td><strong>SNMP</strong></td>
+<td>Red, UDP/161</td>
+<td>Monitorización/gestión mediante gestor (ver UD2, apartado 8).</td>
+</tr>
+<tr>
+<td><strong>Puerto AUX</strong></td>
+<td>Módem</td>
+<td>Raro en switches.</td>
+</tr>
+</tbody>
+</table>
+<p>En <strong>Packet Tracer</strong>: usar el cable de consola (azul celeste) desde el PC (puerto RS‑232) al puerto <em>Console</em> del switch y abrir <strong>Desktop → Terminal</strong>.</p>
+<h3 id="32-modos-de-la-cli-de-cisco-ios">3.2 Modos de la CLI de Cisco IOS<a class="headerlink" href="#32-modos-de-la-cli-de-cisco-ios" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Prompt</th>
+<th>Acceso</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usuario</td>
+<td><code>Switch&gt;</code></td>
+<td>Por defecto</td>
+<td>Comandos limitados de consulta</td>
+</tr>
+<tr>
+<td>Privilegiado</td>
+<td><code>Switch#</code></td>
+<td><code>enable</code></td>
+<td>Todos los <code>show</code>, <code>copy</code>, <code>debug</code>...</td>
+</tr>
+<tr>
+<td>Configuración global</td>
+<td><code>Switch(config)#</code></td>
+<td><code>configure terminal</code></td>
+<td>Configuración del equipo</td>
+</tr>
+<tr>
+<td>Configuración de interfaz</td>
+<td><code>Switch(config-if)#</code></td>
+<td><code>interface fa0/1</code></td>
+<td>Parámetros del puerto</td>
+</tr>
+<tr>
+<td>Configuración de línea</td>
+<td><code>Switch(config-line)#</code></td>
+<td><code>line console 0</code> / <code>line vty 0 15</code></td>
+<td>Acceso consola y remoto</td>
+</tr>
+</tbody>
+</table>
+<p>Salir: <code>exit</code> (un nivel), <code>end</code> o <code>Ctrl+Z</code> (a modo privilegiado), <code>disable</code> (a modo usuario).</p>
+<p>Ayudas de la CLI: <code>?</code> (ayuda contextual), <strong>Tab</strong> (autocompletar), abreviaturas (<code>conf t</code>), <code>Ctrl+C</code>, flechas ↑/↓ (historial), <code>no</code> delante de un comando para deshacerlo.</p>
+<h3 id="33-configuracion-basica-inicial">3.3 Configuración básica inicial<a class="headerlink" href="#33-configuracion-basica-inicial" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>Switch&gt; enable
+Switch# configure terminal
+Switch(config)# hostname SW1
+SW1(config)# no ip domain-lookup
+SW1(config)# banner motd # Acceso solo a personal autorizado #
+
+! Contraseñas
+SW1(config)# enable secret Cl4ve_Priv
+SW1(config)# service password-encryption
+SW1(config)# line console 0
+SW1(config-line)# password Cl4ve_Con
+SW1(config-line)# login
+SW1(config-line)# logging synchronous
+SW1(config-line)# exit
+
+! IP de gestión en la VLAN 1 (o VLAN de gestión dedicada)
+SW1(config)# interface vlan 1
+SW1(config-if)# ip address 192.168.1.2 255.255.255.0
+SW1(config-if)# no shutdown
+SW1(config-if)# exit
+SW1(config)# ip default-gateway 192.168.1.1
+
+! Descripción y velocidad/dúplex de un puerto
+SW1(config)# interface fa0/1
+SW1(config-if)# description Enlace a PC1
+SW1(config-if)# speed auto
+SW1(config-if)# duplex auto
+SW1(config-if)# end
+SW1# copy running-config startup-config
+</code></pre></div>
+<blockquote>
+<p>Un switch de capa 2 no necesita IP para conmutar; la IP solo es necesaria para <strong>gestionarlo de forma remota</strong>.</p>
+</blockquote>
+<p><strong>IP por DHCP</strong> (en lugar de estática):</p>
+<div class="highlight"><pre><span></span><code>SW1(config)# interface vlan 1
+SW1(config-if)# ip address dhcp
+SW1(config-if)# no shutdown
+</code></pre></div>
+<p><strong>El switch como servidor DHCP:</strong></p>
+<div class="highlight"><pre><span></span><code>SW1(config)# ip dhcp excluded-address 192.168.1.1 192.168.1.10
+SW1(config)# ip dhcp pool LAN1
+SW1(dhcp-config)# network 192.168.1.0 255.255.255.0
+SW1(dhcp-config)# default-router 192.168.1.1
+SW1(dhcp-config)# dns-server 8.8.8.8
+SW1(dhcp-config)# exit
+SW1# show ip dhcp binding
+</code></pre></div>
+<p><code>ip dhcp excluded-address</code> reserva direcciones que no se asignarán por DHCP (router, servidores) y <code>show ip dhcp binding</code> muestra las concesiones (IP ↔ MAC).</p>
+<p><strong>Auto‑MDIX:</strong> detecta el tipo de cable y adapta el puerto, por lo que no hace falta cable cruzado. Requiere velocidad y dúplex en automático:</p>
+<div class="highlight"><pre><span></span><code>SW1(config-if)# speed auto
+SW1(config-if)# duplex auto
+SW1(config-if)# mdix auto
+SW1(config-if)# no mdix auto     ! desactivarlo
+</code></pre></div>
+<h3 id="34-configurar-acceso-remoto-seguro-ssh">3.4 Configurar acceso remoto seguro (SSH)<a class="headerlink" href="#34-configurar-acceso-remoto-seguro-ssh" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>SW1(config)# ip domain-name par.local
+SW1(config)# username admin secret Cl4ve_Admin
+SW1(config)# crypto key generate rsa modulus 2048
+SW1(config)# ip ssh version 2
+SW1(config)# line vty 0 15
+SW1(config-line)# transport input ssh
+SW1(config-line)# login local
+SW1(config-line)# exec-timeout 5 0
+</code></pre></div>
+<p>Conexión desde un cliente: <code>ssh -l admin 192.168.1.2</code>.</p>
+<hr />
+<h2 id="4-archivos-de-configuracion-y-sistema-operativo">4. Archivos de configuración y sistema operativo<a class="headerlink" href="#4-archivos-de-configuracion-y-sistema-operativo" title="Permanent link">&para;</a></h2>
+<p><em>(CE-d: Se han identificado los archivos que guardan la configuración del conmutador. CE-g: Se ha actualizado el sistema operativo del conmutador.)</em></p>
+<p><strong>Un poco de historia.</strong> Los primeros conmutadores almacenaban su configuración en memoria no volátil y se actualizaban cargando una imagen por consola (XMODEM). Posteriormente se generalizó la copia de archivos por <strong>TFTP</strong> y <strong>FTP</strong> a un servidor, lo que facilitó las copias de seguridad y las actualizaciones.</p>
+<p><strong>Actualmente.</strong> Se mantiene la distinción entre <strong>running‑config</strong> (RAM, se pierde al reiniciar) y <strong>startup‑config</strong> (NVRAM), y el IOS reside en la <strong>flash</strong>. Las copias se hacen con SCP/SFTP o USB y se automatizan con gestores de configuración (Ansible, Cisco DNA Center). Actualizar el IOS corrige vulnerabilidades y añade funciones, por lo que es una tarea periódica de seguridad.</p>
+<pre class="mermaid"><code>flowchart LR
+    F[(Flash: IOS)] --&gt;|arranque| R[RAM: running-config]
+    N[(NVRAM: startup-config)] --&gt;|carga| R
+    R --&gt;|copy running-config startup-config| N
+    N --&gt;|copy ... tftp| T[Servidor TFTP/SCP]
+    T --&gt;|copy tftp flash| F</code></pre>
+<h3 id="41-archivos-y-memorias">4.1 Archivos y memorias<a class="headerlink" href="#41-archivos-y-memorias" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Memoria</th>
+<th>Contenido</th>
+<th>¿Persistente?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>running-config</strong></td>
+<td>RAM</td>
+<td>Configuración activa en ejecución</td>
+<td>No (se pierde al reiniciar)</td>
+</tr>
+<tr>
+<td><strong>startup-config</strong></td>
+<td>NVRAM</td>
+<td>Configuración que se carga al arrancar</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>Imagen IOS</strong> (<code>.bin</code>)</td>
+<td>Flash</td>
+<td>Sistema operativo del switch (p. ej. <code>c2960-lanbasek9-mz.150-2.SE.bin</code>)</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>vlan.dat</strong></td>
+<td>Flash</td>
+<td>Base de datos de VLAN</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td><strong>ROMMON / bootloader</strong></td>
+<td>ROM</td>
+<td>Arranque y recuperación</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table>
+<p>Comandos de consulta:</p>
+<div class="highlight"><pre><span></span><code>SW1# show running-config
+SW1# show startup-config
+SW1# show flash:            ! o dir flash:
+SW1# show version           ! versión de IOS, uptime, memoria, imagen, registro de configuración
+</code></pre></div>
+<h3 id="42-copias-de-seguridad-y-restauracion">4.2 Copias de seguridad y restauración<a class="headerlink" href="#42-copias-de-seguridad-y-restauracion" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>! Guardar la configuración
+SW1# copy running-config startup-config
+
+! Copia de seguridad a un servidor TFTP
+SW1# copy running-config tftp:
+Address or name of remote host []? 192.168.1.10
+Destination filename [sw1-confg]? sw1-backup.cfg
+
+! Restaurar desde TFTP
+SW1# copy tftp: running-config
+SW1# copy tftp: startup-config
+
+! Borrar la configuración (volver a valores de fábrica)
+SW1# erase startup-config
+SW1# delete flash:vlan.dat
+SW1# reload
+</code></pre></div>
+<p>Otros destinos posibles: <code>flash:</code>, <code>usbflash0:</code>, <code>ftp:</code>, <code>scp:</code>.</p>
+<h3 id="43-actualizacion-del-sistema-operativo-ios">4.3 Actualización del sistema operativo (IOS)<a class="headerlink" href="#43-actualizacion-del-sistema-operativo-ios" title="Permanent link">&para;</a></h3>
+<p>Procedimiento:</p>
+<ol>
+<li>Descargar la imagen desde el sitio del fabricante (requiere cuenta/contrato) y comprobar el <strong>hash MD5/SHA</strong> y la compatibilidad con el hardware y memoria Flash.</li>
+<li>Realizar <strong>copia de seguridad</strong> de la configuración.</li>
+<li>Comprobar el espacio libre en Flash: <code>show flash:</code>.</li>
+<li>Copiar la imagen nueva desde un servidor TFTP/FTP/SCP.</li>
+<li>Indicar la imagen de arranque y reiniciar.</li>
+<li>Verificar con <code>show version</code>.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>SW1# show version
+SW1# show flash:
+SW1# copy tftp: flash:
+Address or name of remote host []? 192.168.1.10
+Source filename []? c2960-lanbasek9-mz.152-7.E3.bin
+Destination filename [c2960-lanbasek9-mz.152-7.E3.bin]?
+
+SW1# verify /md5 flash:c2960-lanbasek9-mz.152-7.E3.bin
+
+SW1# configure terminal
+SW1(config)# boot system flash:c2960-lanbasek9-mz.152-7.E3.bin
+SW1(config)# end
+SW1# copy running-config startup-config
+SW1# show boot
+SW1# reload
+...
+SW1# show version
+</code></pre></div>
+<p>En switches con <strong>IOS XE / archivos .bin de instalación</strong> se usa <code>archive download-sw</code> o <code>install add file ... activate commit</code>. Si la actualización falla, se puede recuperar desde <strong>ROMMON</strong> (<code>switch:</code>), arrancando una imagen desde USB/TFTP.</p>
+<blockquote>
+<p>Se debe disponer de una imagen anterior en Flash para poder volver atrás, y no apagar el equipo durante el proceso.</p>
+</blockquote>
+<hr />
+<h2 id="5-tabla-de-direcciones-mac">5. Tabla de direcciones MAC<a class="headerlink" href="#5-tabla-de-direcciones-mac" title="Permanent link">&para;</a></h2>
+<p><em>(CE-e: Se ha administrado la tabla de direcciones MAC del conmutador.)</em></p>
+<p><strong>Un poco de historia.</strong> Los puentes de los años 80 ya aprendían direcciones MAC en una pequeña tabla por software. El switch trasladó este proceso a <strong>hardware</strong> (ASIC y memoria CAM), logrando reenviar tramas a velocidad de cable. La tabla guarda MAC, VLAN y puerto, y las entradas dinámicas caducan por inactividad (<em>aging</em>, 300 s por defecto).</p>
+<p><strong>Actualmente.</strong> Las tablas llegan a decenas de miles de entradas. Esto abre la puerta a ataques de <strong>MAC flooding</strong> (saturar la tabla para que el switch actúe como hub) y <strong>MAC spoofing</strong>, que se mitigan con entradas estáticas, <em>port security</em> y 802.1X.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant A as PC A (Fa0/1)
+    participant S as Switch
+    participant B as PC B (Fa0/2)
+    A-&gt;&gt;S: Trama (origen MAC-A, destino MAC-B)
+    Note over S: Aprende MAC-A en Fa0/1. MAC-B desconocida
+    S-&gt;&gt;B: Inundación por todos los puertos menos Fa0/1
+    B-&gt;&gt;S: Respuesta (origen MAC-B)
+    Note over S: Aprende MAC-B en Fa0/2
+    A-&gt;&gt;S: Nueva trama a MAC-B
+    S-&gt;&gt;B: Reenvío selectivo solo por Fa0/2</code></pre>
+<h3 id="51-aprendizaje-y-reenvio">5.1 Aprendizaje y reenvío<a class="headerlink" href="#51-aprendizaje-y-reenvio" title="Permanent link">&para;</a></h3>
+<p>La tabla MAC (también llamada <strong>CAM table</strong>) asocia cada dirección MAC con un puerto y una VLAN. Las entradas dinámicas se borran tras un tiempo de inactividad (<strong>aging time</strong>, 300 s por defecto).</p>
+<p>Tipos de entradas:</p>
+<ul>
+<li><strong>Dinámicas:</strong> aprendidas automáticamente.</li>
+<li><strong>Estáticas:</strong> configuradas por el administrador; no caducan.</li>
+<li><strong>Seguras (port security):</strong> vinculadas a seguridad de puerto.</li>
+</ul>
+<h3 id="52-configuracion-dinamica-y-estatica">5.2 Configuración dinámica y estática<a class="headerlink" href="#52-configuracion-dinamica-y-estatica" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Dinámica</th>
+<th>Estática</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alta</td>
+<td>Automática (MAC de origen de las tramas)</td>
+<td>Manual: <code>mac address-table static</code></td>
+</tr>
+<tr>
+<td>Caducidad</td>
+<td>Sí (aging time, 300 s)</td>
+<td>No (hasta borrarla)</td>
+</tr>
+<tr>
+<td>Persistencia</td>
+<td>Se pierde al reiniciar</td>
+<td>Se guarda en la running/startup-config</td>
+</tr>
+<tr>
+<td>Uso</td>
+<td>Funcionamiento normal</td>
+<td>Servidores, impresoras, routers; evitar inundación; seguridad</td>
+</tr>
+<tr>
+<td>Seguridad</td>
+<td>Vulnerable a MAC flooding / suplantación</td>
+<td>Más control; se complementa con port security (sticky)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="53-administracion-y-verificacion-de-la-tabla">5.3 Administración y verificación de la tabla<a class="headerlink" href="#53-administracion-y-verificacion-de-la-tabla" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>! Ver la tabla
+SW1# show mac address-table
+SW1# show mac address-table dynamic
+SW1# show mac address-table interface fa0/1
+SW1# show mac address-table address 0001.4a2b.3c4d
+SW1# show mac address-table count
+SW1# show mac address-table aging-time
+
+! Borrar entradas dinámicas
+SW1# clear mac address-table dynamic
+SW1# clear mac address-table dynamic interface fa0/1
+SW1# clear mac address-table dynamic address 0001.4a2b.3c4d
+
+! Añadir una entrada estática
+SW1(config)# mac address-table static 0001.4a2b.3c4d vlan 1 interface fa0/1
+SW1(config)# mac address-table static 0001.4a2b.3c4d vlan 1 interface fa0/1 auto-learn
+
+! Eliminar una entrada estática
+SW1(config)# no mac address-table static 0001.4a2b.3c4d vlan 1 interface fa0/1
+
+! Cambiar el tiempo de envejecimiento
+SW1(config)# mac address-table aging-time 600
+</code></pre></div>
+<p>Ejemplo de salida:</p>
+<div class="highlight"><pre><span></span><code>          Mac Address Table
+-------------------------------------------
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+   1    0001.4a2b.3c4d    DYNAMIC     Fa0/1
+   1    0002.1730.aa01    DYNAMIC     Fa0/2
+   1    0090.0c12.34ab    STATIC      Fa0/3
+</code></pre></div>
+<p><strong>Comprobación práctica:</strong> al ejecutar un <code>ping</code> entre dos PC, la tabla se rellena. Tras <code>clear mac address-table dynamic</code> aparece vacía y se vuelve a aprender con el siguiente tráfico.</p>
+<hr />
+<h2 id="6-seguridad-de-puerto-port-security">6. Seguridad de puerto (Port Security)<a class="headerlink" href="#6-seguridad-de-puerto-port-security" title="Permanent link">&para;</a></h2>
+<p><em>(CE-f: Se ha configurado la seguridad del puerto.)</em></p>
+<p><strong>Un poco de historia.</strong> En las redes antiguas bastaba con tener acceso físico a una toma de red para conectarse. Al crecer los ataques en capa 2 (MAC flooding, suplantación, conexión de equipos no autorizados), los fabricantes incorporaron <strong>port security</strong>, que limita qué y cuántas MAC pueden usar un puerto.</p>
+<p><strong>Actualmente.</strong> Port security es una medida básica de <strong>hardening</strong> en puertos de acceso, que se complementa con <strong>IEEE 802.1X</strong> (autenticación por usuario/certificado), DHCP Snooping, Dynamic ARP Inspection y el apagado de puertos sin uso.</p>
+<pre class="mermaid"><code>flowchart TD
+    T[Trama entra por el puerto] --&gt; Q{¿MAC permitida y por debajo del máximo?}
+    Q -- Sí --&gt; OK[Se reenvía]
+    Q -- No --&gt; V{Modo de violación}
+    V -- protect --&gt; P[Descarta sin aviso]
+    V -- restrict --&gt; R[Descarta y registra]
+    V -- shutdown --&gt; X[Puerto err-disabled]
+    X --&gt;|shutdown / no shutdown| OK</code></pre>
+<h3 id="61-conceptos">6.1 Conceptos<a class="headerlink" href="#61-conceptos" title="Permanent link">&para;</a></h3>
+<p>Port Security limita <strong>qué direcciones MAC y cuántas</strong> pueden usar un puerto de acceso, evitando conexiones no autorizadas, ataques de saturación de la tabla MAC (<strong>MAC flooding</strong>) y la suplantación de MAC.</p>
+<ul>
+<li>Solo funciona en puertos <strong>de acceso</strong> o troncales estáticos (no dinámicos: hay que desactivar DTP con <code>switchport mode access</code>).</li>
+<li><strong>Tipos de direcciones seguras:</strong></li>
+<li><strong>Estática:</strong> <code>switchport port-security mac-address &lt;MAC&gt;</code>.</li>
+<li><strong>Dinámica:</strong> aprendida, se pierde al reiniciar.</li>
+<li><strong>Sticky:</strong> aprendida dinámicamente y guardada en la running-config (hay que guardarla en la startup-config).</li>
+<li><strong>Modos de violación</strong> (cuando se supera el máximo o aparece una MAC no autorizada):</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Modo</th>
+<th>Descarta tráfico infractor</th>
+<th>Registra (syslog)</th>
+<th>Contador de violaciones</th>
+<th>Deshabilita el puerto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>protect</strong></td>
+<td>Sí</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>restrict</strong></td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>shutdown</strong> (por defecto)</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>Sí</td>
+<td><strong>Sí</strong> (err‑disabled)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="62-configuracion">6.2 Configuración<a class="headerlink" href="#62-configuracion" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>SW1(config)# interface fa0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport port-security
+SW1(config-if)# switchport port-security maximum 2
+SW1(config-if)# switchport port-security mac-address sticky
+SW1(config-if)# switchport port-security mac-address 0001.4a2b.3c4d
+SW1(config-if)# switchport port-security violation shutdown
+SW1(config-if)# switchport port-security aging time 10
+SW1(config-if)# switchport port-security aging type inactivity
+</code></pre></div>
+<p>Configuración para un rango de puertos:</p>
+<div class="highlight"><pre><span></span><code>SW1(config)# interface range fa0/1 - 24
+SW1(config-if-range)# switchport mode access
+SW1(config-if-range)# switchport port-security
+</code></pre></div>
+<h3 id="63-verificacion-y-recuperacion-de-un-puerto-err-disabled">6.3 Verificación y recuperación de un puerto err-disabled<a class="headerlink" href="#63-verificacion-y-recuperacion-de-un-puerto-err-disabled" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>SW1# show port-security
+SW1# show port-security interface fa0/1
+SW1# show port-security address
+SW1# show interfaces fa0/1 status
+SW1# show running-config interface fa0/1
+</code></pre></div>
+<p>Si se produce una violación en modo <em>shutdown</em>, el puerto pasa a <strong>err‑disabled</strong> (LED ámbar). Para recuperarlo:</p>
+<div class="highlight"><pre><span></span><code>SW1(config)# interface fa0/1
+SW1(config-if)# shutdown
+SW1(config-if)# no shutdown
+</code></pre></div>
+<p>(Primero hay que retirar el dispositivo no autorizado.) También se puede configurar la recuperación automática:</p>
+<div class="highlight"><pre><span></span><code>SW1(config)# errdisable recovery cause psecure-violation
+SW1(config)# errdisable recovery interval 300
+</code></pre></div>
+<h3 id="64-buenas-practicas-en-puertos">6.4 Buenas prácticas en puertos<a class="headerlink" href="#64-buenas-practicas-en-puertos" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Apagar los puertos no usados: <code>shutdown</code>.</li>
+<li>Moverlos a una VLAN sin uso (<em>blackhole</em>), distinta de la VLAN 1 y de la nativa.</li>
+<li><code>switchport mode access</code> y <code>switchport nonegotiate</code> en puertos de usuario.</li>
+<li>Mantener la gestión en una VLAN dedicada y usar SSH.</li>
+<li>Activar <strong>BPDU Guard</strong> y <strong>PortFast</strong> en puertos de usuario (apartado 9.3).</li>
+</ul>
+<hr />
+<h2 id="7-seguimiento-de-incidencias-comandos-show-y-diagnostico">7. Seguimiento de incidencias: comandos show y diagnóstico<a class="headerlink" href="#7-seguimiento-de-incidencias-comandos-show-y-diagnostico" title="Permanent link">&para;</a></h2>
+<p><em>(CE-h: Se han utilizado los comandos proporcionados por el sistema operativo del conmutador que permiten hacer el seguimiento de posibles incidencias.)</em></p>
+<p><strong>Un poco de historia.</strong> Al principio el diagnóstico consistía en cambiar cables y observar LEDs. La CLI de los conmutadores incorporó los comandos <strong>show</strong>, el registro de eventos (<em>syslog</em>) y SNMP, permitiendo saber qué ocurre sin interrumpir el servicio.</p>
+<p><strong>Actualmente.</strong> El seguimiento combina la CLI con <strong>syslog centralizado</strong>, monitorización (SNMP, NetFlow, telemetría en streaming) y herramientas como Zabbix o PRTG. Dos problemas clásicos siguen siendo los fallos de <strong>velocidad/dúplex</strong> y los cables defectuosos; <strong>Auto‑MDIX</strong> evita problemas por usar un cable directo en lugar de cruzado.</p>
+<pre class="mermaid"><code>flowchart LR
+    A[1. Predecir el funcionamiento normal] --&gt; B[2. Aislar el problema]
+    B --&gt; C[3. Analizar causas y corregir]
+    C --&gt; D[Verificar con show]
+    D --&gt;|persiste| B</code></pre>
+<h3 id="71-comandos-de-verificacion">7.1 Comandos de verificación<a class="headerlink" href="#71-comandos-de-verificacion" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Objetivo</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estado resumido de interfaces</td>
+<td><code>show ip interface brief</code>, <code>show interfaces status</code></td>
+</tr>
+<tr>
+<td>Detalle de una interfaz (errores, velocidad, dúplex)</td>
+<td><code>show interfaces fa0/1</code></td>
+</tr>
+<tr>
+<td>Contadores de errores</td>
+<td><code>show interfaces counters errors</code></td>
+</tr>
+<tr>
+<td>Versión de IOS, hardware, uptime</td>
+<td><code>show version</code></td>
+</tr>
+<tr>
+<td>Configuración activa</td>
+<td><code>show running-config</code></td>
+</tr>
+<tr>
+<td>Vecinos</td>
+<td><code>show cdp neighbors [detail]</code>, <code>show lldp neighbors</code></td>
+</tr>
+<tr>
+<td>Tabla MAC</td>
+<td><code>show mac address-table</code></td>
+</tr>
+<tr>
+<td>VLAN y troncales</td>
+<td><code>show vlan brief</code>, <code>show interfaces trunk</code></td>
+</tr>
+<tr>
+<td>Seguridad de puerto</td>
+<td><code>show port-security [interface x]</code></td>
+</tr>
+<tr>
+<td>STP</td>
+<td><code>show spanning-tree [vlan x]</code></td>
+</tr>
+<tr>
+<td>Registro de eventos (log)</td>
+<td><code>show logging</code></td>
+</tr>
+<tr>
+<td>Puertos err‑disabled</td>
+<td><code>show interfaces status err-disabled</code></td>
+</tr>
+<tr>
+<td>Entorno (temperatura, ventiladores, fuente)</td>
+<td><code>show environment</code></td>
+</tr>
+<tr>
+<td>Usuarios conectados</td>
+<td><code>show users</code></td>
+</tr>
+<tr>
+<td>Sesiones Telnet/SSH abiertas desde el switch</td>
+<td><code>show sessions</code></td>
+</tr>
+<tr>
+<td>Nivel de privilegio actual</td>
+<td><code>show privilege</code></td>
+</tr>
+<tr>
+<td>Parámetros de la línea de terminal</td>
+<td><code>show terminal</code></td>
+</tr>
+<tr>
+<td>Fecha y hora del sistema</td>
+<td><code>show clock</code></td>
+</tr>
+<tr>
+<td>Pruebas de conectividad</td>
+<td><code>ping</code>, <code>traceroute</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-errores-tipicos-en-interfaces">7.2 Errores típicos en interfaces<a class="headerlink" href="#72-errores-tipicos-en-interfaces" title="Permanent link">&para;</a></h3>
+<p>Estados de <code>show interfaces</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Estado (línea / protocolo)</th>
+<th>Causa probable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>administratively down / down</code></td>
+<td>Puerto con <code>shutdown</code></td>
+</tr>
+<tr>
+<td><code>down / down</code></td>
+<td>Cable desconectado o dañado, extremo apagado</td>
+</tr>
+<tr>
+<td><code>up / down</code></td>
+<td>Problema de enlace (encapsulación, velocidad o dúplex)</td>
+</tr>
+<tr>
+<td><code>up / up</code></td>
+<td>Operativo</td>
+</tr>
+<tr>
+<td><code>err-disabled</code></td>
+<td>Port security, BPDU guard, bucle...</td>
+</tr>
+</tbody>
+</table>
+<p>Contadores importantes:</p>
+<ul>
+<li><strong>CRC / input errors:</strong> cable defectuoso, interferencias o discrepancia de dúplex.</li>
+<li><strong>Runts / giants:</strong> tramas demasiado cortas/largas (colisiones, MTU).</li>
+<li><strong>Collisions / late collisions:</strong> discrepancia de dúplex (half/full) o cable demasiado largo.</li>
+<li><strong>Output drops:</strong> congestión.</li>
+</ul>
+<p>Un <strong>duplex mismatch</strong> (un extremo half y otro full) provoca lentitud y errores. Se soluciona con <code>duplex auto</code> / <code>speed auto</code> en ambos extremos.</p>
+<h3 id="73-metodologia-de-resolucion">7.3 Metodología de resolución<a class="headerlink" href="#73-metodologia-de-resolucion" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Capa 1:</strong> LEDs, cable, puerto, <code>show interfaces status</code>.</li>
+<li><strong>Capa 2:</strong> dúplex, VLAN, troncales, STP, tabla MAC, port‑security.</li>
+<li><strong>Capa 3:</strong> IP, máscara y puerta de enlace en equipos y en la VLAN de gestión (<code>ping</code>).</li>
+<li>Consultar <code>show logging</code> para ver eventos con su gravedad (0‑7) y registro horario.</li>
+<li>Documentar los cambios y guardar la configuración.</li>
+</ol>
+<p>Registro remoto y hora (opcional):</p>
+<div class="highlight"><pre><span></span><code>SW1(config)# logging host 192.168.1.10
+SW1(config)# service timestamps log datetime msec
+SW1(config)# logging buffered 16384
+</code></pre></div>
+<hr />
+<h2 id="8-spanning-tree-protocol-stp">8. Spanning Tree Protocol (STP)<a class="headerlink" href="#8-spanning-tree-protocol-stp" title="Permanent link">&para;</a></h2>
+<p><em>(CE-i: Se ha verificado el funcionamiento del Spanning Tree Protocol en un conmutador.)</em></p>
+<p><strong>Un poco de historia.</strong> STP fue ideado por <strong>Radia Perlman</strong> (DEC, 1985) para evitar bucles en redes con puentes, y se estandarizó como <strong>IEEE 802.1D</strong> (1990). Su convergencia era lenta (30‑50 s), por lo que apareció <strong>RSTP (802.1w, 2001)</strong>, integrado en 802.1D‑2004, y <strong>MSTP (802.1s)</strong>, que agrupa VLAN en instancias. Cisco desarrolló PVST+ y Rapid‑PVST+ (un árbol por VLAN).</p>
+<p><strong>Actualmente.</strong> Se usa <strong>Rapid‑PVST+ o MSTP</strong> en las redes de acceso, junto con PortFast y BPDU Guard. En los centros de datos modernos se evita STP con arquitecturas <strong>leaf‑spine</strong> (L3 + VXLAN) o agregación de enlaces (EtherChannel/MLAG).</p>
+<p><pre class="mermaid"><code>timeline
+    title Evolución de STP
+    1985 : Algoritmo de Radia Perlman (DEC)
+    1990 : IEEE 802.1D (STP)
+    1998 : PVST+ (Cisco, un árbol por VLAN)
+    2001 : IEEE 802.1w (RSTP)
+    2002 : IEEE 802.1s (MSTP)
+    Hoy : Rapid-PVST+, MSTP y leaf-spine</code></pre>
+<strong>STP</strong> se ejecuta siempre en un switch gestionable de Cisco, aunque esté solo, pero <code>solo tiene efecto cuando hay caminos redundantes (bucles)</code>.</p>
+<ul>
+<li><em>Un solo switch:</em> STP está activo, pero el switch es su propia raíz y no bloquea nada. No hay nada que decidir.</li>
+<li><em>Varios switches unidos en cadena o árbol, sin bucles:</em> STP elige una raíz, pero no bloquea ningún puerto porque no hay enlaces redundantes.</li>
+<li><em>Varios switches con enlaces redundantes (anillo, triángulo, doble enlace):</em> aquí STP bloquea los puertos necesarios para romper el bucle. Es el caso del ejemplo del apartado 9.</li>
+</ul>
+<h3 id="81-problema-bucles-en-capa-2">8.1 Problema: bucles en capa 2<a class="headerlink" href="#81-problema-bucles-en-capa-2" title="Permanent link">&para;</a></h3>
+<p>La redundancia de enlaces entre switches evita puntos únicos de fallo, pero crea <strong>bucles</strong>. Las tramas Ethernet no tienen TTL, por lo que provocan:</p>
+<ul>
+<li><strong>Tormentas de broadcast</strong> (broadcast storms) que saturan la red y las CPU.</li>
+<li><strong>Tramas duplicadas.</strong></li>
+<li><strong>Inestabilidad de la tabla MAC</strong> (una misma MAC aprendida alternativamente en distintos puertos).</li>
+</ul>
+<p><strong>STP (IEEE 802.1D)</strong> crea una topología <strong>lógica sin bucles (árbol)</strong> bloqueando los puertos redundantes, y los activa si falla el enlace principal.</p>
+<h3 id="82-funcionamiento-de-stp-8021d">8.2 Funcionamiento de STP (802.1D)<a class="headerlink" href="#82-funcionamiento-de-stp-8021d" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Los switches intercambian <strong>BPDU</strong> (Bridge Protocol Data Unit) cada <strong>2 s</strong> (hello time) a la dirección multicast <code>01:80:C2:00:00:00</code>.</li>
+<li>Se elige un <strong>puente raíz (root bridge)</strong> por VLAN.</li>
+<li>Cada switch no raíz elige su <strong>puerto raíz (RP)</strong>: el de menor coste hacia el raíz.</li>
+<li>En cada segmento se elige un <strong>puerto designado (DP)</strong>.</li>
+<li>El resto de puertos pasan a <strong>bloqueado (alternate)</strong>.</li>
+</ol>
+<p>Todos los puertos del puente raíz son designados.</p>
+<p><strong>Costes por velocidad (STP clásico, 802.1D):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Velocidad</th>
+<th>Coste</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 Mbps</td>
+<td>100</td>
+</tr>
+<tr>
+<td>100 Mbps</td>
+<td>19</td>
+</tr>
+<tr>
+<td>1 Gbps</td>
+<td>4</td>
+</tr>
+<tr>
+<td>10 Gbps</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estados de puerto en 802.1D:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Reenvía tramas</th>
+<th>Aprende MAC</th>
+<th>Duración</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blocking</td>
+<td>No</td>
+<td>No</td>
+<td>20 s (max age)</td>
+</tr>
+<tr>
+<td>Listening</td>
+<td>No</td>
+<td>No</td>
+<td>15 s (forward delay)</td>
+</tr>
+<tr>
+<td>Learning</td>
+<td>No</td>
+<td>Sí</td>
+<td>15 s (forward delay)</td>
+</tr>
+<tr>
+<td>Forwarding</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Disabled</td>
+<td>No</td>
+<td>No</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>La convergencia total puede tardar <strong>30–50 s</strong>.</p>
+<h3 id="83-variantes-de-stp">8.3 Variantes de STP<a class="headerlink" href="#83-variantes-de-stp" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Variante</th>
+<th>Estándar</th>
+<th>Características</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>STP</strong></td>
+<td>802.1D</td>
+<td>Una sola instancia, convergencia lenta</td>
+</tr>
+<tr>
+<td><strong>PVST+</strong></td>
+<td>Cisco</td>
+<td>Una instancia por VLAN (<strong>modo por defecto en Catalyst</strong>)</td>
+</tr>
+<tr>
+<td><strong>RSTP</strong></td>
+<td>802.1w</td>
+<td>Convergencia rápida (pocos segundos). Estados: discarding, learning, forwarding.</td>
+</tr>
+<tr>
+<td><strong>Rapid PVST+</strong></td>
+<td>Cisco</td>
+<td>RSTP por VLAN</td>
+</tr>
+<tr>
+<td><strong>MSTP</strong></td>
+<td>802.1s</td>
+<td>Agrupa varias VLAN en pocas instancias</td>
+</tr>
+</tbody>
+</table>
+<p>Activar Rapid PVST+:</p>
+<div class="highlight"><pre><span></span><code>SW1(config)# spanning-tree mode rapid-pvst
+</code></pre></div>
+<p>STP está activo por defecto en todas las VLAN. Para desactivarlo o reactivarlo en una VLAN (no recomendable salvo pruebas):</p>
+<div class="highlight"><pre><span></span><code>SW1(config)# no spanning-tree vlan 1
+SW1(config)# spanning-tree vlan 1
+</code></pre></div>
+<h3 id="84-verificacion-de-stp">8.4 Verificación de STP<a class="headerlink" href="#84-verificacion-de-stp" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>SW1# show spanning-tree
+SW1# show spanning-tree vlan 1
+SW1# show spanning-tree summary
+SW1# show spanning-tree interface fa0/1 detail
+SW1# show spanning-tree root
+</code></pre></div>
+<p>Ejemplo de salida (resumida):</p>
+<div class="highlight"><pre><span></span><code>VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     0001.4a2b.3c4d
+             Cost        19
+             Port        1(FastEthernet0/1)
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     0002.1730.aa01
+
+Interface        Role Sts Cost      Prio.Nbr Type
+---------------- ---- --- --------- -------- --------------
+Fa0/1            Root FWD 19        128.1    P2p
+Fa0/2            Altn BLK 19        128.2    P2p
+</code></pre></div>
+<p>Cómo interpretarla:</p>
+<ul>
+<li><strong>Root ID</strong> = datos del puente raíz. Si coincide con <em>Bridge ID</em>, el switch local es el raíz (en la salida aparece <em>"This bridge is the root"</em>).</li>
+<li><strong>Role:</strong> Root, Desg (designado), Altn (alternativo).</li>
+<li><strong>Sts:</strong> FWD (reenviando) o BLK (bloqueado).</li>
+</ul>
+<p><strong>Prueba de funcionamiento:</strong> desconectar (o hacer <code>shutdown</code>) el enlace activo y comprobar con <code>show spanning-tree</code> que el puerto bloqueado pasa a <em>Forwarding</em>, y que hay conectividad (<code>ping</code> continuo) con una breve interrupción.</p>
+<hr />
+<h2 id="9-seleccion-del-puente-raiz">9. Selección del puente raíz<a class="headerlink" href="#9-seleccion-del-puente-raiz" title="Permanent link">&para;</a></h2>
+<p><em>(CE-j: Se han modificado los parámetros que determinan el proceso de selección del puente raíz.)</em></p>
+<p><strong>Un poco de historia.</strong> Con la configuración por defecto (prioridad 32768), gana la raíz el switch con <strong>menor MAC</strong>, que suele ser el más antiguo, no necesariamente el mejor situado. Por eso se aprendió a <strong>elegir la raíz manualmente</strong>.</p>
+<p><strong>Actualmente.</strong> Se fija el puente raíz en el switch de <strong>núcleo/distribución</strong> (<code>root primary</code>) y un respaldo (<code>root secondary</code>), de modo que el tráfico siga el camino más corto y predecible. Se protege la raíz con <strong>Root Guard</strong> y los puertos de acceso con BPDU Guard.</p>
+<pre class="mermaid"><code>flowchart TD
+    A[BPDU: prioridad + MAC] --&gt; B{¿Menor Bridge ID?}
+    B -- Sí --&gt; R[Puente raíz]
+    B -- No --&gt; C[Puertos raíz: menor coste hacia la raíz]
+    C --&gt; D[Puertos designados]
+    D --&gt; E[Resto: bloqueados]</code></pre>
+<h3 id="91-bridge-id-y-proceso-de-eleccion">9.1 Bridge ID y proceso de elección<a class="headerlink" href="#91-bridge-id-y-proceso-de-eleccion" title="Permanent link">&para;</a></h3>
+<p>El <strong>Bridge ID (BID)</strong> tiene 8 bytes:</p>
+<div class="highlight"><pre><span></span><code>| Prioridad (4 bits) | Extended System ID = nº VLAN (12 bits) | Dirección MAC (48 bits) |
+</code></pre></div>
+<ul>
+<li>Prioridad por defecto: <strong>32768</strong>. Se modifica en <strong>múltiplos de 4096</strong> (0, 4096, 8192 … 61440).</li>
+<li>BID efectivo = prioridad + nº de VLAN (VLAN 10 → 32768 + 10 = 32778).</li>
+<li>Gana el <strong>BID más bajo</strong>: primero la prioridad; en caso de empate, la <strong>MAC más baja</strong> (suele ser el switch más antiguo, normalmente no deseado).</li>
+</ul>
+<p><strong>Desempate para elegir puertos:</strong> menor coste hasta la raíz → menor BID del switch vecino → menor prioridad de puerto → menor número de puerto.</p>
+<p>Por ello conviene <strong>elegir el puente raíz manualmente</strong> (núcleo o distribución, switch potente y central) y un <strong>puente raíz secundario</strong> de respaldo.</p>
+<h3 id="92-modificar-la-prioridad-y-el-coste">9.2 Modificar la prioridad y el coste<a class="headerlink" href="#92-modificar-la-prioridad-y-el-coste" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>! Prioridad manual (múltiplo de 4096)
+SW1(config)# spanning-tree vlan 1 priority 4096
+SW2(config)# spanning-tree vlan 1 priority 8192
+
+! Macros: el switch calcula la prioridad
+SW1(config)# spanning-tree vlan 1 root primary      ! prioridad 24576 o inferior a la actual
+SW2(config)# spanning-tree vlan 1 root secondary    ! prioridad 28672
+
+! Modificar el coste de un puerto (influye en la elección del puerto raíz)
+SW3(config)# interface fa0/2
+SW3(config-if)# spanning-tree cost 10
+
+! Modificar la prioridad de puerto (0-240, múltiplos de 16; por defecto 128)
+SW3(config-if)# spanning-tree port-priority 64
+</code></pre></div>
+<p>Comprobación:</p>
+<div class="highlight"><pre><span></span><code>SW1# show spanning-tree vlan 1
+SW1# show spanning-tree root
+</code></pre></div>
+<p>Resultado esperado: <em>"This bridge is the root"</em> en SW1 y el cambio de roles de los puertos en el resto.</p>
+<p><strong>Ejemplo</strong>
+<img alt="stp" src="IMG/STP.png" /></p>
+<p>En la figura se ha alcanzo el estado de convergencia.</p>
+<p>Con la configuración por defecto (prioridad 32768 en todos), <strong>Switch2</strong> (MAC <code>0002.4A98.DA4D</code>) es elegido puente raíz por tener la MAC más baja. Sin embargo, no es el mejor situado: el tráfico recorre caminos más largos. Se desea que la raíz sea <strong>Switch1</strong> (MAC <code>0007.EC4A.7174</code>), que está en una posición más central, y para ello se usa <code>root primary</code>:</p>
+<div class="highlight"><pre><span></span><code>Switch1(config)# spanning-tree vlan 1 root primary
+Switch1# show spanning-tree
+</code></pre></div>
+<p>Ocurre que <code>show spanning-tree</code> muestra la prioridad como <strong>24577</strong>: en este caso <code>root primary</code> ha fijado 24576 (suficiente para ganar a 32768) y se le suma el ID de la VLAN 1 (<em>system ID extension</em>). Switch1 pasa a ser la raíz porque 24577 &lt; 32769 (el valor de Switch2 con VLAN 1), y las rutas pasan a ser las más cortas.</p>
+<blockquote>
+<p><code>root primary</code> <strong>no fija siempre 24576</strong>: el IOS elige 24576 si con ese valor el switch gana la elección; si otro switch ya tiene una prioridad igual o inferior, calcula un valor más bajo que el de la raíz actual (en pasos de 4096). Si se quiere un valor concreto, se usa <code>spanning-tree vlan 1 priority &lt;valor&gt;</code>.</p>
+</blockquote>
+<h3 id="93-proteccion-portfast-y-bpdu-guard">9.3 Protección: PortFast y BPDU Guard<a class="headerlink" href="#93-proteccion-portfast-y-bpdu-guard" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>PortFast:</strong> el puerto de acceso pasa directamente a <em>forwarding</em> (sin los 30 s de listening/learning). <strong>Solo para puertos con equipos finales.</strong></li>
+<li><strong>BPDU Guard:</strong> si un puerto con PortFast recibe una BPDU (alguien conectó un switch), lo deja en <strong>err‑disabled</strong>.</li>
+<li><strong>Root Guard:</strong> impide que un puerto reciba BPDU superiores y cambie el puente raíz.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>SW1(config)# interface range fa0/1 - 24
+SW1(config-if-range)# spanning-tree portfast
+SW1(config-if-range)# spanning-tree bpduguard enable
+
+! Global para todos los puertos de acceso
+SW1(config)# spanning-tree portfast default
+SW1(config)# spanning-tree portfast bpduguard default
+
+! En enlaces hacia switches que nunca deben ser raíz
+SW1(config-if)# spanning-tree guard root
+</code></pre></div>
+<h3 id="94-conclusion-como-interactuan-los-apartados-8-y-9">9.4 Conclusión: cómo interactúan los apartados 8 y 9<a class="headerlink" href="#94-conclusion-como-interactuan-los-apartados-8-y-9" title="Permanent link">&para;</a></h3>
+<p>Los apartados 8 y 9 son las dos fases de una misma tarea: <strong>verificar</strong> el árbol que STP construye solo y <strong>modificarlo</strong> cuando no es el que conviene.</p>
+<pre class="mermaid"><code>flowchart LR
+    A[STP automático&lt;br&gt;prioridad 32768 + menor MAC] --&gt; B[show spanning-tree:&lt;br&gt;¿quién es la raíz? ¿qué puertos bloqueados?]
+    B --&gt; C{¿Es la raíz y los&lt;br&gt;caminos adecuados?}
+    C -- Sí --&gt; D[Dejarlo y documentarlo]
+    C -- No --&gt; E[root primary / secondary,&lt;br&gt;priority, cost]
+    E --&gt; F[STP recalcula el árbol]
+    F --&gt; B</code></pre>
+<ol>
+<li><strong>STP actúa por sí solo</strong> (apartado 8): elige la raíz, los puertos raíz y designados y bloquea los enlaces redundantes. Con los valores por defecto la raíz la decide la <strong>MAC más baja</strong>, que no tiene por qué ser el mejor switch.</li>
+<li><strong>Se comprueba</strong> con <code>show spanning-tree</code> (CE‑i): quién es la raíz, qué puertos están bloqueados y si el camino es el esperado.</li>
+<li><strong>Se modifica</strong> si hace falta (apartado 9, CE‑j): se fija la raíz en el switch de núcleo/distribución (<code>root primary</code>) y un respaldo (<code>root secondary</code>), y se ajusta coste o prioridad de puerto si se quiere otro camino.</li>
+<li><strong>Se vuelve a verificar</strong>: al cambiar un parámetro STP recalcula el árbol, por lo que hay que comprobar el resultado con los mismos comandos del apartado 8.</li>
+</ol>
+<p><strong>¿Por qué?</strong> Una raíz mal elegida alarga los caminos, concentra el tráfico en enlaces no previstos y, si el switch raíz es un equipo periférico o antiguo, un fallo en él reconfigura toda la red. Elegir la raíz de forma deliberada hace el comportamiento <strong>predecible</strong>, con rutas cortas y una raíz de respaldo. Las protecciones de 9.3 (PortFast, BPDU Guard, Root Guard) evitan que un equipo conectado por error altere el árbol que se ha diseñado.</p>
+<hr />
+<h2 id="10-resumen-de-comandos">10. Resumen de comandos<a class="headerlink" href="#10-resumen-de-comandos" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Comando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Crear VLAN / asignar puerto</td>
+<td><code>vlan &lt;id&gt;</code> + <code>name</code>; <code>switchport access vlan &lt;id&gt;</code></td>
+</tr>
+<tr>
+<td>Troncal</td>
+<td><code>switchport mode trunk</code>, <code>switchport trunk allowed vlan</code></td>
+</tr>
+<tr>
+<td>Modo privilegiado / configuración</td>
+<td><code>enable</code> / <code>configure terminal</code></td>
+</tr>
+<tr>
+<td>Nombre y contraseñas</td>
+<td><code>hostname</code>, <code>enable secret</code>, <code>line console 0</code>, <code>line vty 0 15</code></td>
+</tr>
+<tr>
+<td>IP de gestión</td>
+<td><code>interface vlan 1</code> + <code>ip address</code></td>
+</tr>
+<tr>
+<td>Guardar configuración</td>
+<td><code>copy running-config startup-config</code></td>
+</tr>
+<tr>
+<td>Copia a TFTP</td>
+<td><code>copy running-config tftp:</code></td>
+</tr>
+<tr>
+<td>Actualizar IOS</td>
+<td><code>copy tftp: flash:</code>, <code>boot system flash:&lt;imagen&gt;</code>, <code>reload</code></td>
+</tr>
+<tr>
+<td>Tabla MAC</td>
+<td><code>show mac address-table</code>, <code>clear mac address-table dynamic</code></td>
+</tr>
+<tr>
+<td>Port security</td>
+<td><code>switchport port-security [maximum\|mac-address sticky\|violation]</code></td>
+</tr>
+<tr>
+<td>Diagnóstico</td>
+<td><code>show interfaces</code>, <code>show interfaces status</code>, <code>show logging</code>, <code>show version</code></td>
+</tr>
+<tr>
+<td>STP</td>
+<td><code>show spanning-tree</code>, <code>spanning-tree mode rapid-pvst</code></td>
+</tr>
+<tr>
+<td>Puente raíz</td>
+<td><code>spanning-tree vlan &lt;id&gt; priority &lt;n&gt;</code>, <code>root primary</code></td>
+</tr>
+<tr>
+<td>Protección STP</td>
+<td><code>spanning-tree portfast</code>, <code>spanning-tree bpduguard enable</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@11/mermaid.min.js"></script>
+      
+        <script src="../javascript/mermaid.js"></script>
+      
+    
+  </body>
+</html>
