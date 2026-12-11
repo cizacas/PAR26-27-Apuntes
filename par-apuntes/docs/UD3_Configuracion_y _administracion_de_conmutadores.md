@@ -5,50 +5,6 @@
 **RA3:** Administra conmutadores estableciendo opciones de configuración para su integración en la red.
 
 ---
-## Indice<!-- omit from toc -->
-- [1. Segmentación de la red y conmutadores: conceptos y conexión](#1-segmentación-de-la-red-y-conmutadores-conceptos-y-conexión)
-  - [1.1 Funcionamiento de un conmutador (switch)](#11-funcionamiento-de-un-conmutador-switch)
-  - [1.2 Dominios de colisión y de broadcast](#12-dominios-de-colisión-y-de-broadcast)
-  - [1.3 Segmentación de la red y ventajas](#13-segmentación-de-la-red-y-ventajas)
-  - [1.4 Segmentación lógica con VLAN](#14-segmentación-lógica-con-vlan)
-  - [1.5 Tipos de conmutadores](#15-tipos-de-conmutadores)
-  - [1.6 Conexión de conmutadores y estaciones de trabajo](#16-conexión-de-conmutadores-y-estaciones-de-trabajo)
-- [2. Indicadores luminosos (LEDs)](#2-indicadores-luminosos-leds)
-- [3. Acceso al modo de configuración](#3-acceso-al-modo-de-configuración)
-  - [3.1 Métodos de acceso](#31-métodos-de-acceso)
-  - [3.2 Modos de la CLI de Cisco IOS](#32-modos-de-la-cli-de-cisco-ios)
-  - [3.3 Configuración básica inicial](#33-configuración-básica-inicial)
-  - [3.4 Configurar acceso remoto seguro (SSH)](#34-configurar-acceso-remoto-seguro-ssh)
-- [4. Archivos de configuración y sistema operativo](#4-archivos-de-configuración-y-sistema-operativo)
-  - [4.1 Archivos y memorias](#41-archivos-y-memorias)
-  - [4.2 Copias de seguridad y restauración](#42-copias-de-seguridad-y-restauración)
-  - [4.3 Actualización del sistema operativo (IOS)](#43-actualización-del-sistema-operativo-ios)
-- [5. Tabla de direcciones MAC](#5-tabla-de-direcciones-mac)
-  - [5.1 Aprendizaje y reenvío](#51-aprendizaje-y-reenvío)
-  - [5.2 Configuración dinámica y estática](#52-configuración-dinámica-y-estática)
-  - [5.3 Administración y verificación de la tabla](#53-administración-y-verificación-de-la-tabla)
-- [6. Seguridad de puerto (Port Security)](#6-seguridad-de-puerto-port-security)
-  - [6.1 Conceptos](#61-conceptos)
-  - [6.2 Configuración](#62-configuración)
-  - [6.3 Verificación y recuperación de un puerto err-disabled](#63-verificación-y-recuperación-de-un-puerto-err-disabled)
-  - [6.4 Buenas prácticas en puertos](#64-buenas-prácticas-en-puertos)
-- [7. Seguimiento de incidencias: comandos show y diagnóstico](#7-seguimiento-de-incidencias-comandos-show-y-diagnóstico)
-  - [7.1 Comandos de verificación](#71-comandos-de-verificación)
-  - [7.2 Errores típicos en interfaces](#72-errores-típicos-en-interfaces)
-  - [7.3 Metodología de resolución](#73-metodología-de-resolución)
-- [8. Spanning Tree Protocol (STP)](#8-spanning-tree-protocol-stp)
-  - [8.1 Problema: bucles en capa 2](#81-problema-bucles-en-capa-2)
-  - [8.2 Funcionamiento de STP (802.1D)](#82-funcionamiento-de-stp-8021d)
-  - [8.3 Variantes de STP](#83-variantes-de-stp)
-  - [8.4 Verificación de STP](#84-verificación-de-stp)
-- [9. Selección del puente raíz](#9-selección-del-puente-raíz)
-  - [9.1 Bridge ID y proceso de elección](#91-bridge-id-y-proceso-de-elección)
-  - [9.2 Modificar la prioridad y el coste](#92-modificar-la-prioridad-y-el-coste)
-  - [9.3 Protección: PortFast y BPDU Guard](#93-protección-portfast-y-bpdu-guard)
-  - [9.4 Conclusión: cómo interactúan los apartados 8 y 9](#94-conclusión-cómo-interactúan-los-apartados-8-y-9)
-- [10. Resumen de comandos](#10-resumen-de-comandos)
-
----
 
 ## 1. Segmentación de la red y conmutadores: conceptos y conexión
 
