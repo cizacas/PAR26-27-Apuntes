@@ -64,12 +64,17 @@ La segmentación de redes se basa en:
 3. Utilizar para la segmentación dispositivos como switches, puentes o routers.
 
 El proceso de segmentación se realiza utilizando uno de estos dos métodos: la segmentación física y la segmentación lógica.
+
 * **Segmentación física**: requiere aparatos hardware (enrutador, conmutadores, firewalls) para separar una red en secciones discretas. Estos aparatos controlan el tráfico que puede entrar y salir de cada sección mediante políticas de segmentación, que pueden configurarse según criterios específicos (p.ej.: origen del tráfico, destino..). La segmentación física (también llamada segmentación basada en el perímetro) suele ser cara y laboriosa de configurar y mantener. Y funciona bajo el supuesto de que las organizaciones mantengan un perímetro de red físico.
   
 * **Segmentación lógica**: con la llegada de la computación en la nube, este perímetro prácticamente ha desaparecido. Los usuarios pueden acceder a los datos y a las aplicaciones a través de Internet, en lugar de las redes internas, o utilizando una infraestructura local se permite conectarse a recursos internos desde dispositivos y software externos.
+
 La segmentación lógica, o **segmentación de red virtual**, utiliza software para dividir una red en secciones más pequeñas. Estos segmentos pueden crearse mediante `subredes`, `redes de área local virtuales` (VLAN) y `esquemas de direccionamiento de red`.
+
   * `Las subredes` ayudan a dividir una red en segmentos más pequeños, permitiendo así que el tráfico de red recorra una distancia más corta sin pasar por enrutadores innecesarios para llegar a su destino.
+
   * `Las VLAN` dividen el tráfico de una única red física en dos redes, sin necesidad de disponer de varias conexiones de enrutador o de Internet para dirigir el tráfico de la red a diferentes destinos.
+
   * `Los esquemas de direccionamiento de red` crean segmentos de red dividiendo los recursos de red entre varias subredes de capa 3.
 
 **Un poco de historia.** Ethernet nació en 1973 en Xerox PARC (Robert Metcalfe) como un **bus de coaxial compartido** (10Base5): todos los equipos formaban un único dominio de colisión y cuantos más equipos, más colisiones. Se estandarizó como **IEEE 802.3** (1983).
@@ -81,10 +86,12 @@ La segmentación lógica, o **segmentación de red virtual**, utiliza software 
 Unos años después fue sustituido por **10BaseT**, que utilizaba un `concentrador o hub` en lugar del cable troncal.
 
 **Ventajas (hub):** 
+
 1. El hub regenera la señal, útil en caso de interferencias. 
 2. Si un cable falla solo desconecta a un solo equipo.
 
 **Inconvenientes (hub):** 
+
 1. Una trama de un equipo puede colisionar con una trama de otro. Ambas se convertirán en ruido que será retransmitido a todos los demás equipos. 
 2. Solo un equipo puede enviar una trama cada vez, luego todos comparten el ancho de banda de la red.
 3. Si un equipo transmite y no hay colisión la trama llega a todos los equipos, generando tráfico innecesario y reduciendo la seguridad.
@@ -132,6 +139,7 @@ Operaciones básicas:
 1. **Aprender:** anota la MAC de origen de cada trama y el puerto por el que entra.
    
 2. **Reenviar / filtrar:** si conoce la MAC de destino, envía la trama solo por ese puerto. El reenvio es la principal función del switch. Consiste en reenviar la trama que le llega por el puerto adecuado, usando su tabla MAC. El filtrado es cuando en lugar reenviar la trama decide descartarla. Situaciones en la que un swith realiza un filtrado:
+
    1. El switch nunca reenvía una trama por el puerto que llegó.
    2. Cuando detecta una trama corrupta por colisión.
    3. Cuando detecta un fallo en la comprobación de errores CRC.
