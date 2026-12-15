@@ -991,7 +991,7 @@ SW1# show spanning-tree root
 Resultado esperado: *"This bridge is the root"* en SW1 y el cambio de roles de los puertos en el resto.
 
 **Ejemplo**
-![stp](IMG/STP.png)
+![stp](img/STP.png)
 
 En la figura se ha alcanzo el estado de convergencia.
 
