@@ -2654,7 +2654,7 @@ SW1# show spanning-tree root
 </code></pre></div>
 <p>Resultado esperado: <em>"This bridge is the root"</em> en SW1 y el cambio de roles de los puertos en el resto.</p>
 <p><strong>Ejemplo</strong>
-<img alt="stp" src="IMG/STP.png" /></p>
+<img alt="stp" src="../img/STP.png" /></p>
 <p>En la figura se ha alcanzo el estado de convergencia.</p>
 <p>Con la configuración por defecto (prioridad 32768 en todos), <strong>Switch2</strong> (MAC <code>0002.4A98.DA4D</code>) es elegido puente raíz por tener la MAC más baja. Sin embargo, no es el mejor situado: el tráfico recorre caminos más largos. Se desea que la raíz sea <strong>Switch1</strong> (MAC <code>0007.EC4A.7174</code>), que está en una posición más central, y para ello se usa <code>root primary</code>:</p>
 <div class="highlight"><pre><span></span><code>Switch1(config)# spanning-tree vlan 1 root primary
